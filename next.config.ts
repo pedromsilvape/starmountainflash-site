@@ -38,16 +38,24 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Site v6 (07/12/2026): os serviços passaram a métodos (StarMap, StarCadence, StarOrbit, StarPrism).
+      { source: '/automacoes', destination: '/starcadence', statusCode: 301 },
+      { source: '/websites', destination: '/starprism', statusCode: 301 },
+      { source: '/lojas-online', destination: '/starprism', statusCode: 301 },
+      { source: '/metodo', destination: '/starmap', statusCode: 301 },
+      { source: '/assistente-interno', destination: '/starcadence', statusCode: 301 },
+      { source: '/visibilidade-ia', destination: '/starprism', statusCode: 301 },
+      { source: '/avaliacoes-google', destination: '/starprism', statusCode: 301 },
       // IA privada passou a chamar-se Assistente interno (30/10/2026).
-      { source: '/ia-privada', destination: '/assistente-interno', statusCode: 301 },
+      { source: '/ia-privada', destination: '/starcadence', statusCode: 301 },
       // O HTML de base não deve ser indexado pelo seu endereço interno.
       { source: '/inicio', destination: '/', statusCode: 301 },
       // URLs do protótipo estático → rotas limpas.
       { source: '/index.html', destination: '/', statusCode: 301 },
-      { source: '/websites.html', destination: '/websites', statusCode: 301 },
-      { source: '/lojas-online.html', destination: '/lojas-online', statusCode: 301 },
-      { source: '/automacoes.html', destination: '/automacoes', statusCode: 301 },
-      { source: '/metodo.html', destination: '/metodo', statusCode: 301 },
+      { source: '/websites.html', destination: '/starprism', statusCode: 301 },
+      { source: '/lojas-online.html', destination: '/starprism', statusCode: 301 },
+      { source: '/automacoes.html', destination: '/starcadence', statusCode: 301 },
+      { source: '/metodo.html', destination: '/starmap', statusCode: 301 },
       { source: '/sobre.html', destination: '/sobre', statusCode: 301 },
       { source: '/blog.html', destination: '/blog', statusCode: 301 },
       { source: '/trabalho-ubi.html', destination: '/trabalhos/ubi', statusCode: 301 },
@@ -59,15 +67,15 @@ const nextConfig: NextConfig = {
 
       // URLs do site anterior, retirados do sitemap.xml e das ligações internas
       // de starmountainflash.pt em 23/09/2026.
-      { source: '/servicos/sistemas-digitais', destination: '/websites', statusCode: 301 },
-      { source: '/servicos/automatizacoes', destination: '/automacoes', statusCode: 301 },
-      { source: '/servicos', destination: '/#servicos', statusCode: 301 },
+      { source: '/servicos/sistemas-digitais', destination: '/starprism', statusCode: 301 },
+      { source: '/servicos/automatizacoes', destination: '/starcadence', statusCode: 301 },
+      { source: '/servicos', destination: '/#metodo', statusCode: 301 },
       { source: '/privacy', destination: '/privacidade', statusCode: 301 },
       // Endereços do site anterior que o Search Console ainda mostrava em 09/10/2026.
       { source: '/privacy.html', destination: '/privacidade', statusCode: 301 },
       { source: '/blog-designed-to-be-cited.html', destination: '/blog', statusCode: 301 },
-      { source: '/servicos/websites.html', destination: '/websites', statusCode: 301 },
-      { source: '/servicos/automatizacao-ia.html', destination: '/automacoes', statusCode: 301 },
+      { source: '/servicos/websites.html', destination: '/starprism', statusCode: 301 },
+      { source: '/servicos/automatizacao-ia.html', destination: '/starcadence', statusCode: 301 },
       { source: '/terms', destination: '/termos', statusCode: 301 },
       // Ainda com impressões no Search Console em 14/10/2026.
       { source: '/terms.html', destination: '/termos', statusCode: 301 },

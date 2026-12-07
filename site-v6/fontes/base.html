@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starmountain Flash · Automações com IA para empresas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#0E1A22; --tinta-2:#5B6A74; --tinta-3:#8D99A1; --linha:rgba(14,26,34,.09);
+  --fundo:#FFFFFF; --cinza:#F4F6F7; --cinza-2:#EBEFF1;
+  --noite:#06141B; --acento:#2F6EA8;
+  --serif:'Newsreader',Georgia,serif; --sans:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:var(--sans);background:var(--fundo);color:var(--tinta);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.035em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1.04}
+.h2{font-size:clamp(34px,4.2vw,54px)}
+.h2 .sub{color:var(--tinta-3)}
+.etq{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--tinta);margin-bottom:18px}
+.etq svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6}
+.lead{font-size:17px;line-height:1.6;color:var(--tinta-2);max-width:440px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;font-size:15px;font-weight:500;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s ease;white-space:nowrap;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-1px)}
+.btn-esc{background:var(--tinta);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 20px -10px rgba(14,26,34,.6)}
+.btn-esc:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 14px 28px -12px rgba(14,26,34,.7)}
+.btn-cla{background:#fff;color:var(--tinta);border:1px solid var(--linha)}
+.btn .s{transition:transform .35s var(--ease)}.btn:hover .s{transform:translateX(3px)}
+.mono{font-family:var(--mono)}
+
+/* revelação */
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease),filter 1.2s var(--ease)}
+.rv.on{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.pal{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(10px);animation:pal 1.3s var(--ease) forwards}
+@keyframes pal{to{opacity:1;filter:none;transform:none}}
+
+/* manchas desfocadas (o "fundo fotográfico") */
+.manchas{position:absolute;inset:0;overflow:hidden;background:var(--m0,#BFD6EA)}
+.manchas i{position:absolute;border-radius:50%;filter:blur(46px);opacity:.95;animation:deriva var(--dur,16s) ease-in-out infinite alternate}
+.manchas::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes deriva{from{transform:translate(0,0) scale(1)}to{transform:translate(var(--dx,6%),var(--dy,-5%)) scale(1.12)}}
+.m-a{--m0:#C9DCEC}
+.m-a i:nth-child(1){left:-8%;top:-20%;width:46%;height:80%;background:#2F6EA8;--dx:8%;--dy:6%}
+.m-a i:nth-child(2){left:34%;top:-25%;width:36%;height:70%;background:#0F2A3D;--dur:19s;--dx:-6%;--dy:8%}
+.m-a i:nth-child(3){right:-10%;top:10%;width:44%;height:90%;background:#7FA8CC;--dur:14s}
+.m-a i:nth-child(4){left:20%;bottom:-35%;width:50%;height:70%;background:#EAF2F8;--dur:21s;--dx:-8%}
+.m-a i:nth-child(5){right:18%;bottom:-20%;width:26%;height:50%;background:#1E4A6E;--dur:17s;--dy:-8%}
+.m-b{--m0:#D6E3EC}
+.m-b i:nth-child(1){left:-12%;top:-10%;width:52%;height:90%;background:#9EC1DE;--dx:10%}
+.m-b i:nth-child(2){right:-6%;top:-30%;width:48%;height:80%;background:#173750;--dur:18s;--dy:10%}
+.m-b i:nth-child(3){left:38%;bottom:-30%;width:40%;height:70%;background:#F4F8FB;--dur:22s}
+.m-b i:nth-child(4){right:10%;bottom:-10%;width:30%;height:60%;background:#3C7BB3;--dur:15s;--dx:-10%}
+.m-b i:nth-child(5){left:10%;bottom:-25%;width:24%;height:45%;background:#5E8FB8;--dur:20s}
+.m-c{--m0:#0B1E2A}
+.m-c i:nth-child(1){left:-10%;top:-30%;width:55%;height:90%;background:#2F6EA8;--dx:8%}
+.m-c i:nth-child(2){right:-10%;top:-10%;width:50%;height:80%;background:#5D8CB4;--dur:18s}
+.m-c i:nth-child(3){left:30%;bottom:-40%;width:50%;height:80%;background:#0E2433;--dur:22s}
+.m-c i:nth-child(4){right:20%;bottom:-20%;width:30%;height:50%;background:#9EC1DE;--dur:14s;--dy:-10%}
+.m-c i:nth-child(5){left:8%;top:30%;width:22%;height:40%;background:#183B55;--dur:19s}
+
+/* interface (cartões brancos) */
+.ui{background:rgba(255,255,255,.94);border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.7) inset,0 0 0 6px rgba(255,255,255,.28),0 30px 60px -24px rgba(14,26,34,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--tinta)}
+.tag-ex{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-3)}
+
+/* NAV */
+.aviso{background:var(--noite);color:#E5ECF0;font-size:13px;height:38px;display:flex;align-items:center;justify-content:center;gap:10px}
+.aviso b{font-family:var(--mono);font-size:10px;font-weight:500;background:#fff;color:var(--noite);border-radius:5px;padding:2px 6px;letter-spacing:.04em}
+.aviso a:hover{text-decoration:underline}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s ease}
+.nav.sombra{border-color:var(--linha)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo-slot{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-2);border:1px dashed rgba(14,26,34,.28);padding:7px 11px;border-radius:8px}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--tinta)}
+.nav-links a{opacity:.85}.nav-links a:hover{opacity:1}
+.nav-dir{display:flex;gap:8px;align-items:center}
+.nav .btn{height:40px;font-size:14px}
+.nav-menu{display:none;background:none;border:1px solid var(--linha);border-radius:10px;height:40px;padding:0 14px;font-size:14px;cursor:pointer}
+.painel{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 28px;gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.77,0,.18,1)}
+.painel.aberto{clip-path:inset(0)}
+.painel a{font-family:var(--serif);font-size:40px;letter-spacing:-.03em}
+.painel button{position:absolute;top:22px;right:24px;background:none;border:1px solid var(--linha);border-radius:10px;height:40px;padding:0 14px;cursor:pointer}
+
+/* HERO */
+.hero{padding:16px 16px 0}
+.hero-caixa{background:var(--cinza);border-radius:28px;padding:96px 0 0;overflow:hidden}
+.hero-txt{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,88px);line-height:.98;letter-spacing:-.045em;max-width:980px}
+.hero h1 .sub{color:var(--tinta-3)}
+.hero .lead{max-width:560px;text-align:center;margin-top:22px}
+.hero-ctas{display:flex;gap:8px;margin-top:30px}
+.hero-palco{position:relative;margin:64px auto 0;width:min(1120px,calc(100% - 48px));aspect-ratio:16/8.4;border-radius:22px 22px 22px 22px;overflow:hidden;transform-origin:50% 100%}
+.dash{position:absolute;left:4%;right:4%;top:7%;bottom:-6%;border-radius:16px;display:grid;grid-template-columns:190px 1fr;overflow:hidden;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 40px 80px -30px rgba(6,20,27,.55)}
+.dash-lat{padding:18px 14px;border-right:1px solid rgba(14,26,34,.06);font-size:13px;display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.35)}
+.dash-lat .marca{display:flex;align-items:center;gap:8px;font-weight:500;margin-bottom:16px;font-size:14px}
+.dash-lat .marca i{width:22px;height:22px;border-radius:7px;background:var(--tinta)}
+.dash-lat small{font-size:11px;color:var(--tinta-3);margin:12px 0 4px 8px}
+.dash-lat a{display:flex;justify-content:space-between;padding:7px 8px;border-radius:8px;color:var(--tinta-2)}
+.dash-lat a.at{background:rgba(255,255,255,.8);color:var(--tinta);box-shadow:0 1px 2px rgba(14,26,34,.06)}
+.dash-lat a em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--tinta-3)}
+.dash-main{padding:22px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.dash-top{display:flex;justify-content:space-between;align-items:center}
+.dash-top h3{font-size:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{background:rgba(255,255,255,.75);border-radius:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.8)}
+.kpi span{font-size:11.5px;color:var(--tinta-2)}
+.kpi b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.03em;margin-top:6px}
+.kpi em{font-style:normal;font-size:11px;color:var(--tinta-3)}
+.dash-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;min-height:0;flex:1}
+.tab{background:rgba(255,255,255,.75);border-radius:12px;padding:12px 14px;overflow:hidden;font-size:12.5px;border:1px solid rgba(255,255,255,.8)}
+.tab h4,.apr h4{font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.tl{display:grid;grid-template-columns:1.6fr .8fr .6fr;gap:8px;padding:8px 0;border-top:1px solid rgba(14,26,34,.06);align-items:center}
+.tl.cab{border:0;font-size:11px;color:var(--tinta-3)}
+.tl span:last-child{font-family:var(--mono);font-size:11.5px;text-align:right}
+.tl .c{font-family:var(--mono);font-size:10.5px;color:var(--tinta-2)}
+.tl.novo{animation:linhaIn .8s var(--ease) both}
+@keyframes linhaIn{from{opacity:0;transform:translateY(-6px);background:rgba(47,110,168,.12)}to{opacity:1;transform:none;background:transparent}}
+.apr{display:flex;flex-direction:column;gap:8px;min-height:0}
+.apr-c{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:12px 14px;font-size:12.5px}
+.apr-c small{display:block;font-size:11px;color:var(--tinta-3);margin-bottom:4px}
+.apr-c .lin{display:flex;justify-content:space-between;font-weight:500}
+.apr-c .bts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.apr-c .bts span{height:30px;border-radius:8px;display:grid;place-items:center;font-size:12px;border:1px solid var(--linha);background:#fff}
+.apr-c .bts span:last-child{background:var(--tinta);color:#fff;border:0}
+.marcas{display:flex;justify-content:center;gap:56px;padding:44px 0 50px;flex-wrap:wrap;color:var(--tinta-2);font-size:19px;font-weight:500;letter-spacing:-.02em}
+.marcas span{opacity:.75}
+
+/* secções */
+.sec{padding:140px 0}
+.sec-cinza{background:var(--cinza)}
+
+/* 1. espelho */
+.card-grande{position:relative;border-radius:26px;overflow:hidden;min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:60px}
+.card-grande>*:not(.manchas){position:relative;z-index:1}
+.card-grande h2{font-size:clamp(36px,4.4vw,58px);color:var(--tinta)}
+.card-grande h2 .sub{color:rgba(14,26,34,.55)}
+.card-grande p{font-size:16.5px;line-height:1.6;color:rgba(14,26,34,.72);max-width:400px;margin-top:20px}
+.notifs{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.notif{display:flex;align-items:center;gap:12px;width:min(360px,100%);padding:13px 15px;border-radius:14px;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.notif.on{opacity:1;transform:none}
+.notif:nth-child(2){margin-right:28px}.notif:nth-child(3){margin-right:56px}.notif:nth-child(4){margin-right:20px}
+.notif .ic{width:30px;height:30px;flex:none;border-radius:9px;background:var(--cinza-2);display:grid;place-items:center}
+.notif .ic svg{width:15px;height:15px;stroke:var(--tinta);fill:none;stroke-width:1.6}
+.notif div{flex:1;font-size:13.5px;line-height:1.3}
+.notif div small{display:block;font-size:11.5px;color:var(--tinta-3);margin-top:2px}
+.notif time{font-family:var(--mono);font-size:11px;color:var(--tinta-3)}
+.afirmacao{max-width:900px;margin:130px auto 0;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.6vw,48px);line-height:1.18;letter-spacing:-.03em}
+.afirmacao .w{opacity:.15;transition:opacity .3s linear}
+
+/* 2. calculadora */
+.calc-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.entradas{display:grid;gap:26px;margin-top:40px}
+.campo{display:grid;gap:12px}
+.campo label{display:flex;justify-content:space-between;gap:14px;font-size:14.5px}
+.campo output{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.campo small{font-size:12.5px;color:var(--tinta-3);line-height:1.5}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--tinta) var(--p,30%),var(--cinza-2) var(--p,30%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--linha);box-shadow:0 2px 8px rgba(14,26,34,.2);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--linha);cursor:pointer}
+.calc-palco{position:relative;border-radius:24px;overflow:hidden;min-height:540px;display:grid;place-items:center;padding:40px}
+.res{position:relative;z-index:1;width:min(420px,100%);padding:22px}
+.res-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.res-t h4{font-family:var(--serif);font-weight:400;font-size:22px;letter-spacing:-.02em}
+.res-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res-c{background:var(--cinza);border-radius:12px;padding:14px}
+.res-c span{font-size:12px;color:var(--tinta-2)}
+.res-c b{display:block;font-family:var(--serif);font-weight:400;font-size:36px;letter-spacing:-.03em;margin-top:6px;line-height:1}
+.res-c.larga{grid-column:1/-1;background:var(--tinta);color:#fff}
+.res-c.larga span{color:#9FB2BF}
+.res-c.larga b{font-size:52px}
+.res p{font-size:12px;color:var(--tinta-3);margin-top:12px;line-height:1.5}
+.res .btn{width:100%;justify-content:center;margin-top:12px}
+
+/* 3. método: painel fixo com cartões que trocam */
+.met{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
+.met-txt{display:flex;flex-direction:column}
+.passo{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:430px}
+.passo h3{font-size:clamp(32px,3.4vw,44px)}
+.passo .lead{max-width:400px}
+.passo .pre{font-family:var(--mono);font-size:12px;color:var(--tinta-3);margin-top:14px}
+.passo .btn{margin-top:26px;align-self:flex-start}
+.met-palco{position:sticky;top:110px;height:calc(100vh - 150px);min-height:520px;border-radius:24px;overflow:hidden;display:grid;place-items:center}
+.troca{position:absolute;z-index:1;width:min(380px,82%);padding:20px;opacity:0;transform:translateY(16px) scale(.97);filter:blur(4px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);pointer-events:none}
+.troca.on{opacity:1;transform:none;filter:none}
+.troca h4{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.02em;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.f-lab{font-size:12px;color:var(--tinta-2);margin:10px 0 6px}
+.f-in{border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:13px;min-height:40px;background:#fff}
+.f-in.cur::after{content:"|";animation:pisca 1s steps(1) infinite;margin-left:1px}
+@keyframes pisca{50%{opacity:0}}
+.f-chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.f-chips span{font-size:11.5px;border:1px solid var(--linha);border-radius:8px;padding:4px 8px;background:#fff}
+.f-chips span.at{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.f-rod{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:var(--tinta-3)}
+.f-rod b{background:var(--tinta);color:#fff;font-weight:500;padding:8px 14px;border-radius:999px;font-size:12px}
+.pas{display:grid;gap:8px}
+.pas div{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:13px;background:#fff}
+.pas div i{font-style:normal;font-family:var(--mono);font-size:11px;width:22px;height:22px;border-radius:6px;background:var(--cinza-2);display:grid;place-items:center}
+.pas div em{font-style:normal;font-size:11px;color:var(--tinta-2);border:1px solid var(--linha);border-radius:6px;padding:2px 6px}
+.est{display:grid;gap:8px}
+.est div{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--linha);border-radius:10px;padding:11px 12px;font-size:13px;background:#fff}
+.ok{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;color:#2C7A55}
+.ok::before{content:"";width:6px;height:6px;border-radius:50%;background:#37B07A;box-shadow:0 0 0 3px rgba(55,176,122,.15)}
+.aj{font-family:var(--mono);font-size:10.5px;color:var(--acento)}
+.web{margin-top:60px;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 28px;border-radius:20px;background:var(--cinza);flex-wrap:wrap}
+.web p{font-size:15.5px;color:var(--tinta-2);line-height:1.5;max-width:640px}
+.web p b{color:var(--tinta);font-weight:500}
+
+/* 4. prova: carta do fundador */
+.carta{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.carta-palco{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/4.6;display:grid;place-items:center}
+.carta-foto{position:relative;z-index:1;width:64%;padding:8px;transform:rotate(-2deg);transition:transform 1s var(--ease)}
+.carta-palco:hover .carta-foto{transform:rotate(0)}
+.carta-foto img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:10px}
+.carta-foto figcaption{display:flex;justify-content:space-between;align-items:center;padding:10px 6px 4px;font-size:13px;font-weight:500}
+.carta-foto figcaption span{font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--tinta-3)}
+.chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:12px;font-size:13px;line-height:1.25;animation:flut 6s ease-in-out infinite alternate}
+.chip small{display:block;font-size:11px;color:var(--tinta-3)}
+.chip .ic{width:28px;height:28px;border-radius:8px;background:var(--cinza-2);display:grid;place-items:center;flex:none}
+.chip .ic svg{width:14px;height:14px;stroke:var(--tinta);fill:none;stroke-width:1.6}
+.chip-1{top:10%;right:6%}
+.chip-2{bottom:27%;left:4%;animation-delay:-3s}
+@keyframes flut{to{transform:translateY(-8px)}}
+.carta-txt h2{font-size:clamp(40px,4.6vw,62px)}
+.carta-txt .corpo{margin-top:26px;display:grid;gap:16px;max-width:480px}
+.carta-txt .corpo p{font-size:17px;line-height:1.65;color:var(--tinta-2)}
+.carta-txt .corpo p b{color:var(--tinta);font-weight:500}
+.assin{margin-top:28px;display:flex;align-items:center;gap:14px}
+.assin i{width:38px;height:1px;background:var(--tinta-3)}
+.assin span{font-family:var(--serif);font-style:italic;font-size:21px;letter-spacing:-.01em}
+.assin small{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--tinta-3);margin-top:2px}
+.factos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
+.facto{border-top:1px solid var(--linha);padding-top:14px}
+.facto b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.03em;line-height:1}
+.facto span{display:block;font-size:12.5px;color:var(--tinta-2);margin-top:8px;line-height:1.4}
+.trab{margin-top:110px}
+.trab-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.trab-top h3{font-size:clamp(28px,3vw,38px)}
+.trab-top h3 .sub{color:var(--tinta-3)}
+.trab-top p{font-size:13px;color:var(--tinta-2);font-family:var(--mono)}
+.trab-fita{margin-top:30px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.trab-fita:hover .fita{animation-play-state:paused}
+.fita{display:flex;gap:14px;width:max-content;animation:fita 50s linear infinite;padding:6px 0 30px}
+@keyframes fita{to{transform:translateX(-50%)}}
+.mini{width:320px;flex:none;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--linha);box-shadow:0 18px 34px -24px rgba(14,26,34,.45);transition:transform .5s var(--ease)}
+.mini:hover{transform:translateY(-4px)}
+.mini-b{display:flex;gap:5px;align-items:center;height:26px;padding:0 10px;border-bottom:1px solid var(--linha)}
+.mini-b i{width:7px;height:7px;border-radius:50%;background:#D7DEE3}
+.mini-b span{margin-left:8px;font-family:var(--mono);font-size:9.5px;color:var(--tinta-2)}
+.mini img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.mini .nm{padding:10px 12px;font-size:13px;font-weight:500;display:flex;justify-content:space-between}
+.mini .nm em{font-style:normal;font-size:11px;color:var(--tinta-3);font-weight:400}
+
+/* 5. objeções */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:60px}
+.obj{border-radius:20px;background:#fff;border:1px solid var(--linha);padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.obj:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(14,26,34,.35)}
+.obj .q{font-size:13px;color:var(--tinta-2);display:flex;align-items:center;gap:8px}
+.obj .q svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+.obj h3{font-size:25px;line-height:1.1}
+.obj p{font-size:14.5px;line-height:1.6;color:var(--tinta-2)}
+.faq-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;margin-top:120px}
+.faq details{border-bottom:1px solid var(--linha);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--linha)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;font-size:16.5px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:300;font-size:22px;line-height:1;color:var(--tinta-3);transition:transform .35s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;font-size:15px;line-height:1.65;color:var(--tinta-2);max-width:600px}
+
+/* 6. fecho */
+.fecho{padding:0 16px 16px}
+.fecho-caixa{position:relative;border-radius:28px;overflow:hidden;padding:120px 0 110px;text-align:center;color:#fff}
+.fecho-caixa>*:not(.manchas){position:relative;z-index:1}
+.fecho-caixa h2{font-size:clamp(42px,5.6vw,76px);line-height:1}
+.fecho-caixa h2 .sub{color:rgba(255,255,255,.6)}
+.fecho-caixa p{font-size:17px;color:rgba(255,255,255,.78);max-width:520px;margin:22px auto 0;line-height:1.6}
+.fecho-ctas{display:flex;justify-content:center;gap:8px;margin-top:32px;flex-wrap:wrap}
+.fecho .btn-cla{border:0}
+.btn-vidro{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px)}
+.form-sec{padding:120px 0}
+.form{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.form .lead{max-width:380px}
+.form ul{list-style:none;margin-top:26px;display:grid;gap:10px;font-size:14px;color:var(--tinta-2)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campos .full{grid-column:1/-1}
+.campos input,.campos select,.campos textarea{width:100%;height:50px;border-radius:12px;border:1px solid var(--linha);background:var(--cinza);padding:0 15px;font-size:15px;outline:none;color:var(--tinta);transition:border-color .3s ease,background .3s ease}
+.campos textarea{height:110px;padding:14px 15px;resize:none}
+.campos input:focus,.campos select:focus,.campos textarea:focus{border-color:rgba(14,26,34,.35);background:#fff}
+.envio{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:4px;flex-wrap:wrap}
+.envio small{font-size:12.5px;color:var(--tinta-3)}
+.enviado{display:none;grid-column:1/-1;font-size:14px;color:#2C7A55}
+footer{border-top:1px solid var(--linha)}
+.rod{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:30px;padding:60px 0 40px}
+.rod h4{font-size:13px;font-weight:500;margin-bottom:16px;font-family:var(--sans);letter-spacing:0}
+.rod ul{list-style:none;display:grid;gap:10px;font-size:14px;color:var(--tinta-2)}
+.rod a:hover{color:var(--tinta)}
+.rod .marca p{margin-top:16px;font-size:14px;color:var(--tinta-2);line-height:1.6;max-width:280px}
+.legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0 30px;border-top:1px solid var(--linha);font-size:12.5px;color:var(--tinta-3)}
+.legal div{display:flex;gap:18px;flex-wrap:wrap}
+
+@media (max-width:980px){
+  .nav-links,.nav-dir .btn{display:none}.nav-menu{display:block}
+  .hero-palco{aspect-ratio:auto;height:520px}
+  .dash{grid-template-columns:1fr;left:3%;right:3%}.dash-lat{display:none}
+  .kpis{grid-template-columns:1fr 1fr}.dash-cols{grid-template-columns:1fr}.apr{display:none}
+  .card-grande,.calc-grid,.met,.faq-g,.form{grid-template-columns:1fr}
+  .card-grande{padding:40px 26px;gap:30px}
+  .notif:nth-child(n){margin-right:0}
+  .met-palco{position:relative;top:auto;height:460px;min-height:0;order:-1}
+  .passo{min-height:auto;padding:30px 0}
+  .carta{grid-template-columns:1fr;gap:40px}.carta-palco{aspect-ratio:4/4.4}
+  .factos{grid-template-columns:1fr 1fr;row-gap:22px}
+  .trab{margin-top:80px}
+  .obj-grid{grid-template-columns:1fr 1fr}
+  .rod{grid-template-columns:1fr 1fr}
+  .sec{padding:100px 0}
+}
+@media (max-width:600px){
+  .av-l{display:none}
+  .hero h1{font-size:44px}.hero-ctas{flex-direction:column;width:100%;padding:0 24px}.hero-ctas .btn{justify-content:center}
+  .obj-grid{grid-template-columns:1fr}
+  .carta-foto{width:70%}.chip{font-size:12px}.chip-1{top:5%;right:4%}.chip-2{bottom:24%;left:3%}.mini{width:260px}
+  .campos,.res-g{grid-template-columns:1fr}
+  .rod{grid-template-columns:1fr}
+  .marcas{gap:26px;font-size:16px}
+  .kpi b{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.notif,.troca.on{opacity:1;transform:none;filter:none}.pal{opacity:1;filter:none;transform:none}.afirmacao .w{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="aviso"><b>NOVO</b><a href="#metodo">StarMap<span class="av-l">: veja numa semana para onde vai o tempo da sua equipa</span> →</a></div>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="logo-slot">Logótipo (ficheiro real)</div>
+    <div class="nav-links"><a href="#problema">O problema</a><a href="#calculadora">Calculadora</a><a href="#metodo">Método</a><a href="#prova">Trabalhos</a><a href="#perguntas">Perguntas</a></div>
+    <div class="nav-dir"><a class="btn btn-cla" href="#formulario">Escrever</a><a class="btn btn-esc" href="#contacto">Agendar reunião</a><button class="nav-menu" id="btnMenu">Menu</button></div>
+  </div>
+</nav>
+<div class="painel" id="painel"><button id="fecharMenu">Fechar</button><a href="#problema">O problema</a><a href="#calculadora">Calculadora</a><a href="#metodo">Método</a><a href="#prova">Trabalhos</a><a href="#perguntas">Perguntas</a><a href="#contacto">Agendar reunião</a></div>
+
+<!-- 0. HERO -->
+<header class="hero">
+  <div class="hero-caixa">
+    <div class="wrap hero-txt">
+      <h1 id="h1">Para que a empresa cresça <span class="sub">e a equipa respire.</span></h1>
+      <p class="lead rv d2">Através do método StarCadence, tiro das mãos da sua equipa todo o trabalho repetitivo. Para empresas que não conseguem contratar mais pessoas e já não podem perder horas.</p>
+      <div class="hero-ctas rv d3"><a class="btn btn-esc" href="#contacto">Agendar reunião <span class="s">→</span></a><a class="btn btn-cla" href="#calculadora">Calcular as horas perdidas</a></div>
+    </div>
+    <div class="hero-palco rv d3" id="heroPalco">
+      <div class="manchas m-a"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="dash">
+        <div class="dash-lat">
+          <div class="marca"><i></i>StarMap</div>
+          <a class="at">Resumo <em>›</em></a><a>Registos <em id="nReg">24</em></a><a>Equipa <em>3</em></a>
+          <small>Diagnóstico</small><a>Onde vai o tempo</a><a>Para automatizar <em>4</em></a><a>Relatório</a>
+          <small>Empresa</small><a>Ferramentas</a><a>Definições</a>
+        </div>
+        <div class="dash-main">
+          <div class="dash-top"><h3>Esta semana</h3><span class="tag-ex">Dados de exemplo</span></div>
+          <div class="kpis">
+            <div class="kpi"><span>Horas registadas</span><b id="kH">31 h</b><em>3 pessoas · dia 3 de 5</em></div>
+            <div class="kpi"><span>Tarefas registadas</span><b id="kT">24</b><em>desde segunda-feira</em></div>
+            <div class="kpi"><span>Trabalho repetido</span><b>58%</b><em>do tempo registado</em></div>
+            <div class="kpi"><span>Para automatizar</span><b>4</b><em>processos identificados</em></div>
+          </div>
+          <div class="dash-cols">
+            <div class="tab"><h4>Registos de hoje</h4>
+              <div class="tl cab"><span>Tarefa</span><span>Tipo</span><span>Tempo</span></div>
+              <div id="linhas"></div>
+            </div>
+            <div class="apr"><h4>Para automatizar</h4>
+              <div class="apr-c"><small>Rita · registo duplicado</small><div class="lin"><span>Candidatos no CRM e no Excel</span><span>5 h/sem</span></div><div class="bts"><span>Manter</span><span>Automatizar</span></div></div>
+              <div class="apr-c"><small>Ana · resposta repetida</small><div class="lin"><span>Pedidos de informação</span><span>3 h/sem</span></div></div>
+              <div class="apr-c"><small>João · relatório manual</small><div class="lin"><span>Relatório semanal</span><span>2 h/sem</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="marcas rv"><span>Universidade da Beira Interior</span><span>Planet Trading</span><span>StudyOS</span><span>Diogo Costa</span><span>Sara Marques</span></div>
+  </div>
+</header>
+
+<!-- 1. ESPELHO -->
+<section class="sec" id="problema">
+  <div class="wrap">
+    <div class="card-grande rv">
+      <div class="manchas m-b"><i></i><i></i><i></i><i></i><i></i></div>
+      <div>
+        <p class="etq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reconhece isto?</p>
+        <h2>Ninguém contratou a equipa para copiar dados. <span class="sub">Mas é isso que ela faz todos os dias.</span></h2>
+        <p>São tarefas pequenas, por isso ninguém as conta. Somadas, ocupam a semana de quem devia estar a fazer crescer a empresa.</p>
+      </div>
+      <div class="notifs" id="notifs">
+        <div class="notif ui"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg></span><div>O mesmo dado no programa, no Excel e no email<small>Registo em duplicado</small></div><time>09:12</time></div>
+        <div class="notif ui"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><div>Respondeu ao mesmo pedido pela 6.ª vez hoje<small>Resposta repetida</small></div><time>11:40</time></div>
+        <div class="notif ui"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></span><div>Mapa semanal atualizado à mão<small>Trabalho manual</small></div><time>15:05</time></div>
+        <div class="notif ui"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span><div>Só a Rita sabe fazer isto, e hoje faltou<small>Processo numa só pessoa</small></div><time>16:30</time></div>
+      </div>
+    </div>
+    <p class="afirmacao" data-scrub>São horas que ninguém vê na faturação, mas que a sua equipa sente no fim de cada dia.</p>
+  </div>
+</section>
+
+<!-- 2. CALCULADORA -->
+<section class="sec sec-cinza" id="calculadora">
+  <div class="wrap calc-grid">
+    <div>
+      <p class="etq rv"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"/></svg>Faça as contas</p>
+      <h2 class="h2 rv d1">Quanto tempo está a sua empresa a perder? <span class="sub">Os números são seus.</span></h2>
+      <div class="entradas rv d2">
+        <div class="campo"><label for="iP">Pessoas que fazem trabalho administrativo <output id="oP">5</output></label><input type="range" id="iP" min="1" max="60" value="5"></div>
+        <div class="campo"><label for="iH">Horas por dia, por pessoa, em tarefas repetidas <output id="oH">1,5 h</output></label><input type="range" id="iH" min="0.5" max="5" step="0.5" value="1.5"><small>Copiar dados, responder ao mesmo tipo de email, preencher mapas, marcar e confirmar.</small></div>
+        <div class="campo"><label for="iC">Custo médio por hora de trabalho <output id="oC">12 €</output></label><input type="range" id="iC" min="6" max="40" value="12"><small>Salário, encargos e subsídios a dividir pelas horas trabalhadas. Ajuste ao valor da sua empresa.</small></div>
+      </div>
+    </div>
+    <div class="calc-palco rv d2">
+      <div class="manchas m-a"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="res ui">
+        <div class="res-t"><h4>Por ano</h4><span class="tag-ex">Estimativa</span></div>
+        <div class="res-g">
+          <div class="res-c"><span>Horas em tarefas repetidas</span><b id="rH">0</b></div>
+          <div class="res-c"><span>Pessoas a tempo inteiro</span><b id="rF">0</b></div>
+          <div class="res-c larga"><span>Custo por ano</span><b id="rE">0 €</b></div>
+        </div>
+        <p>Com 220 dias úteis e os valores que escolheu. O StarMap mede o tempo real da sua equipa durante uma semana.</p>
+        <a class="btn btn-esc" href="#metodo">Ver como se mede <span class="s">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. MÉTODO -->
+<section class="sec" id="metodo">
+  <div class="wrap">
+    <div class="met">
+      <div class="met-txt">
+        <div class="passo" data-passo="0">
+          <p class="etq"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>01 · StarMap</p>
+          <h3>Antes de automatizar, veja para onde vai o seu tempo.</h3>
+          <p class="lead">Uma reunião sobre a empresa. Depois, durante cinco dias úteis, a equipa regista as tarefas numa plataforma própria. No fim recebe um relatório com o que vale a pena automatizar e o que não vale.</p>
+          <p class="pre">Diagnóstico · uma semana</p>
+          <a class="btn btn-esc" href="#contacto">Pedir o StarMap <span class="s">→</span></a>
+        </div>
+        <div class="passo" data-passo="1">
+          <p class="etq"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 0 8h-4a4 4 0 0 0 0 8"/></svg>02 · StarCadence</p>
+          <h3>O trabalho repetido passa a correr sozinho.</h3>
+          <p class="lead">As automações saídas do StarMap são construídas por etapas e ligadas às ferramentas que a empresa já usa. A equipa testa cada etapa antes de se avançar.</p>
+          <p class="pre">Valor definido a partir do relatório do StarMap</p>
+        </div>
+        <div class="passo" data-passo="2">
+          <p class="etq"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 1 0 9 9"/></svg>03 · StarOrbit</p>
+          <h3>Continua a funcionar depois da entrega.</h3>
+          <p class="lead">Monitorização, ajustes e manutenção todos os meses. Se uma ferramenta muda ou um processo cresce, a automação acompanha.</p>
+          <p class="pre">Acompanhamento mensal</p>
+        </div>
+      </div>
+      <div class="met-palco" id="metPalco">
+        <div class="manchas m-b"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="troca ui on" data-troca="0">
+          <h4>Registar tarefa <span class="tag-ex">exemplo</span></h4>
+          <div class="f-lab">O que fez?</div><div class="f-in cur" id="tw1"></div>
+          <div class="f-lab">Quanto tempo demorou?</div><div class="f-in" id="tw2"></div>
+          <div class="f-lab">Que tipo de tarefa é?</div>
+          <div class="f-chips"><span>Manual</span><span class="at">Duplicado</span><span>Repetido</span><span>Decisão</span></div>
+          <div class="f-rod"><span>Dia 3 de 5 · Rita</span><b>Registar</b></div>
+        </div>
+        <div class="troca ui" data-troca="1">
+          <h4>Triagem de candidaturas <span class="ok">ativa</span></h4>
+          <div class="f-lab">Quando corre?</div><div class="f-in">Sempre que chega uma candidatura por email</div>
+          <div class="f-lab">Passos</div>
+          <div class="pas"><div><i>1</i>Ler o CV e a vaga<em>IA</em></div><div><i>2</i>Criar o candidato sem duplicados<em>CRM</em></div><div><i>3</i>Atualizar a folha da equipa<em>Excel</em></div><div><i>4</i>Pedir confirmação à Rita<em>Email</em></div></div>
+          <div class="f-rod"><span>Etapa 1 de 3</span><b>Testar</b></div>
+        </div>
+        <div class="troca ui" data-troca="2">
+          <h4>Automações da empresa <span class="tag-ex">exemplo</span></h4>
+          <div class="est"><div>Triagem de candidaturas<span class="ok">a funcionar</span></div><div>Marcação de entrevistas<span class="ok">a funcionar</span></div><div>Relatório semanal<span class="ok">a funcionar</span></div><div>Pedidos de orçamento<span class="aj">em ajuste</span></div></div>
+          <div class="f-rod"><span>Revisão mensal · dezembro</span><b>Ver relatório</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="web rv"><p><b>Precisa de um website?</b> O StarPrism começa por uma proposta visual gratuita: vê o novo site da sua empresa antes de decidir.</p><a class="btn btn-cla" href="#formulario">Pedir proposta visual</a></div>
+  </div>
+</section>
+
+<!-- 4. PROVA -->
+<section class="sec sec-cinza" id="prova">
+  <div class="wrap">
+    <div class="carta">
+      <div class="carta-palco rv">
+        <div class="manchas m-b"><i></i><i></i><i></i><i></i><i></i></div>
+        <figure class="carta-foto ui"><img src="__FOTO__" alt="Pedro Pereira, fundador da Starmountain Flash"><figcaption>Pedro Pereira<span>Fundador</span></figcaption></figure>
+        <div class="chip chip-1 ui"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg></span><div>Fornecedor digital<small>Universidade da Beira Interior</small></div></div>
+        <div class="chip chip-2 ui"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></span><div>Covilhã<small>Serra da Estrela</small></div></div>
+      </div>
+      <div class="carta-txt">
+        <p class="etq rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Quem está por trás</p>
+        <h2 class="rv d1">Olá, sou o Pedro.</h2>
+        <div class="corpo rv d2">
+          <p>Comecei a fazer sites há cerca de três anos, por gosto. Hoje a Starmountain Flash constrói software para <b>empresas que querem crescer sem aumentar o trabalho manual</b>.</p>
+          <p>Trabalho sozinho, por isso fala sempre comigo: na primeira reunião, durante o projeto e depois da entrega.</p>
+          <p>O nome junta a Serra da Estrela, onde a empresa nasceu, à rapidez de execução que procuro em cada projeto.</p>
+        </div>
+        <div class="assin rv d3"><i></i><span>Pedro Pereira<small>Fundador da Starmountain Flash</small></span></div>
+        <div class="factos rv d3">
+          <div class="facto"><b>+8</b><span>projetos entregues</span></div>
+          <div class="facto"><b>UBI</b><span>três sites institucionais</span></div>
+          <div class="facto"><b>~3</b><span>anos a construir para a web</span></div>
+          <div class="facto"><b>1</b><span>plataforma própria em uso: o StarMap</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="trab">
+      <div class="trab-top rv"><h3>Trabalhos entregues. <span class="sub">Cada um com identidade própria.</span></h3></div>
+      <div class="trab-fita rv d1"><div class="fita">__MINIS__</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OBJEÇÕES -->
+<section class="sec" id="perguntas">
+  <div class="wrap">
+    <p class="etq rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17v.5"/></svg>Sim, mas…</p>
+    <h2 class="h2 rv d1">As dúvidas que costumam travar. <span class="sub">Respondidas antes de perguntar.</span></h2>
+    <div class="obj-grid">
+      <div class="obj rv"><span class="q"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>E os meus dados?</span><h3>Confidencialidade assinada primeiro.</h3><p>Antes de aceder a qualquer programa da empresa, assino um compromisso de confidencialidade.</p></div>
+      <div class="obj rv d1"><span class="q"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.6-.9-1.6-1.4-2.8-1.4-1.7 0-2.9 1-2.9 2.3 0 3 5.8 1.6 5.8 4.6 0 1.3-1.3 2.4-3 2.4-1.2 0-2.2-.5-2.8-1.4M12 6.5v1.6M12 16.4V18"/></svg>Quanto custa?</span><h3>Sabe o valor antes de começar.</h3><p>O valor é apresentado em reunião e fica escrito antes de qualquer pagamento.</p></div>
+      <div class="obj rv d2"><span class="q"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Quanto tempo me ocupa?</span><h3>Uma reunião e uma semana.</h3><p>Uma reunião inicial e cinco dias úteis em que a equipa regista as tarefas. O resto é comigo.</p></div>
+      <div class="obj rv d3"><span class="q"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>E se não valer a pena?</span><h3>O relatório também diz isso.</h3><p>O StarMap mostra o que vale a pena automatizar e o que não vale. A decisão é sempre sua.</p></div>
+    </div>
+    <div class="faq-g">
+      <div><h2 class="h2 rv">Tem perguntas? <span class="sub">Aqui estão as respostas.</span></h2></div>
+      <div class="faq rv d1">
+        <details><summary>Preciso de ter um website para automatizar?</summary><p>Não. As automações ligam-se às ferramentas que a empresa já usa, como o email, o Excel ou o programa de gestão.</p></details>
+        <details><summary>A IA vai substituir pessoas da minha equipa?</summary><p>O objetivo é tirar à equipa o trabalho repetido, para que tenha tempo para o que faz crescer a empresa.</p></details>
+        <details><summary>Trabalham com empresas fora da Covilhã?</summary><p>Sim. As reuniões podem ser online e o registo do StarMap é feito numa plataforma web.</p></details>
+        <details><summary>Quanto custa um website?</summary><p>Depende do que o site tem de ter. Começa sempre por uma proposta visual gratuita, e o orçamento só vem depois, se quiser avançar.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FECHO -->
+<section class="fecho" id="contacto">
+  <div class="fecho-caixa">
+    <div class="manchas m-c"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 class="rv">Comece por saber <span class="sub">para onde vai o tempo.</span></h2>
+    <p class="rv d1">Agende uma reunião de 30 minutos. Conversamos sobre a empresa e as tarefas que mais pesam à equipa, e sai a saber se o StarMap faz sentido para si.</p>
+    <div class="fecho-ctas rv d2"><a class="btn btn-cla" href="#formulario">Agendar reunião <span class="s">→</span></a><a class="btn btn-vidro" href="#formulario">Pedir proposta visual de website</a></div>
+  </div>
+</section>
+<section class="form-sec" id="formulario">
+  <div class="wrap">
+    <form class="form" data-form>
+      <div><h2 class="h2">Prefere escrever? <span class="sub">Respondo no próximo dia útil.</span></h2><p class="lead">Deixe os seus dados e diga o que procura.</p><ul><li>geral@starmountainflash.pt</li><li>WhatsApp · 09:00 às 20:30</li></ul></div>
+      <div class="campos">
+        <input name="nome" required autocomplete="name" placeholder="Nome"><input name="empresa" required autocomplete="organization" placeholder="Empresa">
+        <input name="email" required type="email" autocomplete="email" placeholder="Email"><input name="telefone" type="tel" autocomplete="tel" placeholder="Telefone (opcional)">
+        <select name="servico" class="full" required><option value="">O que procura?</option><option>Automações (StarMap)</option><option>Website (proposta visual gratuita)</option><option>Ainda não sei</option></select>
+        <textarea name="mensagem" class="full" placeholder="Que tarefas tiram mais tempo à sua equipa?"></textarea>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" class="armadilha" aria-hidden="true">
+        <div class="envio"><small>Os dados servem só para responder a este pedido.</small><button class="btn btn-esc" type="submit">Enviar pedido <span class="s">→</span></button></div>
+        <p class="enviado" id="enviado">Pedido enviado. Respondo no próximo dia útil.</p>
+      </div>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div class="marca"><span class="logo-slot">Logótipo (ficheiro real)</span><p>Websites e automações com IA para empresas. Covilhã · Serra da Estrela.</p></div>
+      <div><h4>Métodos</h4><ul><li><a href="#metodo">StarMap</a></li><li><a href="#metodo">StarCadence</a></li><li><a href="#metodo">StarOrbit</a></li><li><a href="#metodo">StarPrism</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#prova">Trabalhos</a></li><li><a href="#prova">Sobre</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:geral@starmountainflash.pt">geral@starmountainflash.pt</a></li><li><a href="#">WhatsApp</a></li><li><a href="#">LinkedIn</a></li><li><a href="#">Instagram</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Starmountain Flash · Fornecedor digital da UBI</span><div><a href="#">Privacidade</a><a href="#">Cookies</a><a href="#">Termos</a><a href="#">Livro de Reclamações</a></div></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+  let lenis = null
+  if (window.Lenis && !RM) { lenis = new Lenis({ duration: 1.1, easing: t => 1 - Math.pow(1 - t, 3) }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf) }; requestAnimationFrame(raf) }
+  const painel = $('#painel'), fecha = () => painel.classList.remove('aberto')
+  $('#btnMenu').onclick = () => painel.classList.add('aberto'); $('#fecharMenu').onclick = fecha
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2) return; const el = $(id); if (!el) return; e.preventDefault(); fecha(); lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: 'smooth' }) }))
+  addEventListener('scroll', () => $('#nav').classList.toggle('sombra', scrollY > 40), { passive: true })
+
+  // revelação
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { threshold: .12 })
+  $$('.rv').forEach(el => io.observe(el))
+
+  // título palavra a palavra
+  let k = 0
+  const parte = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) f.append(t); else { const s = document.createElement('span'); s.className = 'pal'; s.style.animationDelay = (.1 + k++ * .07) + 's'; s.textContent = t; f.append(s) } }); c.replaceWith(f) } else if (c.nodeType === 1) parte(c) })
+  parte($('#h1'))
+
+  // hero: painel sobe ligeiramente com o scroll + registos a entrar
+  const hp = $('#heroPalco')
+  addEventListener('scroll', () => { const p = Math.min(1, scrollY / 600); hp.style.transform = `scale(${(0.96 + p * .04).toFixed(3)})` }, { passive: true }); hp.style.transform = 'scale(.96)'
+  const L = [['Copiar candidatos para o Excel','duplicado',45],['Responder a pedido de informação','repetido',12],['Marcar entrevista por email','repetido',18],['Atualizar mapa de encomendas','manual',35],['Enviar orçamento base','repetido',20],['Lançar faturas no programa','duplicado',40],['Preparar relatório semanal','manual',60]]
+  const lin = $('#linhas'); let i = 0, tot = 31 * 60, n = 24
+  const add = (anim) => { const [t, c, m] = L[i++ % L.length]; const d = document.createElement('div'); d.className = 'tl' + (anim ? ' novo' : ''); d.innerHTML = `<span>${t}</span><span class="c">${c}</span><span>${m} min</span>`; lin.prepend(d); while (lin.children.length > 6) lin.lastChild.remove()
+    if (anim) { tot += m; n++; $('#kH').textContent = Math.floor(tot / 60) + ' h'; $('#kT').textContent = n; $('#nReg').textContent = n } }
+  for (let j = 0; j < 6; j++) add(false)
+  if (!RM) setInterval(() => { if (!document.hidden && hp.getBoundingClientRect().bottom > 0) add(true) }, 2600)
+
+  // espelho: notificações em cascata
+  const nio = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; $$('#notifs .notif').forEach((el, j) => setTimeout(() => el.classList.add('on'), 200 + j * 450)); nio.disconnect() }, { threshold: .4 })
+  nio.observe($('#notifs'))
+
+  // afirmação ao scroll
+  $$('[data-scrub]').forEach(el => {
+    const ws = []; el.innerHTML = el.textContent.split(/(\s+)/).map(t => /^\s+$/.test(t) ? t : `<span class="w">${t}</span>`).join(''); ws.push(...el.querySelectorAll('.w'))
+    const upd = () => { const r = el.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * .88 - r.top) / (innerHeight * .5))), m = Math.round(p * ws.length); ws.forEach((w, j) => w.style.opacity = j < m ? 1 : .15) }
+    addEventListener('scroll', upd, { passive: true }); upd()
+  })
+
+  // calculadora
+  const iP = $('#iP'), iH = $('#iH'), iC = $('#iC'); let cur = { h: 0, f: 0, e: 0 }, alvo = { ...cur }, an = 0
+  const nf = v => Math.round(v).toLocaleString('pt-PT')
+  const pinta = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%')
+  const passo = () => { let fim = true; for (const k of ['h', 'f', 'e']) { const d = alvo[k] - cur[k]; if (Math.abs(d) > (k === 'f' ? .005 : .5)) { cur[k] += d * .14; fim = false } else cur[k] = alvo[k] }
+    $('#rH').textContent = nf(cur.h); $('#rF').textContent = cur.f.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); $('#rE').textContent = nf(cur.e) + ' €'; an = fim ? 0 : requestAnimationFrame(passo) }
+  const calc = () => { const p = +iP.value, h = +iH.value, c = +iC.value; $('#oP').textContent = p; $('#oH').textContent = String(h).replace('.', ',') + ' h'; $('#oC').textContent = c + ' €'; [iP, iH, iC].forEach(pinta)
+    const hr = p * h * 220; alvo = { h: hr, f: hr / 1760, e: hr * c }; if (!an) an = requestAnimationFrame(passo) }
+  ;[iP, iH, iC].forEach(el => el.addEventListener('input', calc)); [iP, iH, iC].forEach(pinta)
+  const cio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { calc(); cio.disconnect() } }, { threshold: .3 }); cio.observe($('#calculadora'))
+
+  // método: cartões que trocam com o scroll
+  const trocas = $$('.troca')
+  const pio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const n = +e.target.dataset.passo; trocas.forEach((t, j) => t.classList.toggle('on', j === n)); if (n === 0) escreve() } }), { rootMargin: '-45% 0px -45% 0px' })
+  $$('.passo').forEach(p => pio.observe(p))
+  let aEscrever = false
+  const escreve = () => { if (aEscrever || RM) { if (RM) { $('#tw1').textContent = 'Copiar os candidatos novos do email para o Excel'; $('#tw2').textContent = '45 minutos' } return } aEscrever = true
+    const a = $('#tw1'), b = $('#tw2'), t1 = 'Copiar os candidatos novos do email para o Excel', t2 = '45 minutos'; a.textContent = ''; b.textContent = ''; a.classList.add('cur'); b.classList.remove('cur')
+    let j = 0; const s1 = setInterval(() => { a.textContent = t1.slice(0, ++j); if (j >= t1.length) { clearInterval(s1); a.classList.remove('cur'); b.classList.add('cur'); let q = 0; const s2 = setInterval(() => { b.textContent = t2.slice(0, ++q); if (q >= t2.length) { clearInterval(s2); setTimeout(() => { aEscrever = false }, 2500) } }, 70) } }, 38) }
+  escreve()
+
+  window.enviar = e => { e.preventDefault(); $('#enviado').style.display = 'block'; return false }
+})()
+</script>
+</body>
+</html>
