@@ -1215,3 +1215,11 @@ input,select,textarea{font-size:16px!important}
 .e4-c em{position:absolute;right:22px;top:24px;font-style:normal;font-size:20px;color:var(--tinta-3)}
 @media (max-width:900px){.e4-g{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.e4{padding:72px 16px 56px}.e4-g{grid-template-columns:1fr}.e4 .hero-ctas .btn{width:100%;justify-content:center}}
+/* telemóvel: o painel do StarMap aparece inteiro, sem cortar a meio de uma linha */
+@media (max-width:600px){
+.hero-palco{height:auto!important;aspect-ratio:auto!important;padding:28px 14px}
+.hero-palco .dash,.fc-palco .dash{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto}
+.fc-palco{height:auto!important;padding:20px 12px}
+.hero-palco #linhas .tl:nth-child(n+4),.fc-palco #linhas .tl:nth-child(n+4),.hero-palco .tl:nth-child(n+4),.fc-palco .tl:nth-child(n+4){display:none}
+}
+.tl span:last-child{white-space:nowrap}
