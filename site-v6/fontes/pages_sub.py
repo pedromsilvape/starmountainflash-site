@@ -251,7 +251,8 @@ page('contacto.html', 'Contacto · Starmountain Flash', 'Agende uma reunião, en
 
 # ---------- BLOG ----------
 BU = 'https://starmountainflash.pt/blog/'
-ART = [('2026-12-04', '4 dez. 2026', 'Automação', 'Trabalho repetitivo: quantas horas a tua equipa perde por semana', 'automatizar-tarefas-repetitivas', 'relogio', 'm-a'),
+ART = [('2026-12-07', '7 dez. 2026', 'Automação', 'Email da empresa com IA: triagem, respostas repetidas e anexos sem trabalho manual', 'email-empresa-ia', 'email', 'm-b'),
+       ('2026-12-04', '4 dez. 2026', 'Automação', 'Trabalho repetitivo: quantas horas a tua equipa perde por semana', 'automatizar-tarefas-repetitivas', 'relogio', 'm-a'),
        ('2026-11-29', '29 nov. 2026', 'Automação', 'Como automatizar com IA sem pôr em risco os dados da tua empresa', 'automacao-ia-seguranca-dados-pme', 'escudo', 'm-c'),
        ('2026-11-26', '26 nov. 2026', 'Automação', 'Porque falham as automações com IA nas empresas (e como evitar)', 'porque-falham-automacoes-ia-empresas', 'quebra', 'm-b'),
        ('2026-11-11', '11 nov. 2026', 'Websites', 'O que acontece a um site quando ninguém trata dele', 'manutencao-site-o-que-acontece', 'janela', 'm-a'),
@@ -266,6 +267,7 @@ ART = [('2026-12-04', '4 dez. 2026', 'Automação', 'Trabalho repetitivo: quanta
        ('2026-09-29', '29 set. 2026', 'Websites', 'Como aparecer no Google em 2026: guia prático para PME em Portugal', 'como-aparecer-google-seo-pme-portugal', 'pino', 'm-a'),
        ('2026-08-21', '21 ago. 2026', 'Automação', 'Quando é que o teu negócio precisa mesmo de automatizar', 'quando-automatizar-o-teu-negocio', 'sinais', 'm-c')]
 ART_SVG = {
+ 'email': '<rect x="40" y="28" width="120" height="70" rx="8"/><path d="M40 36l60 38 60-38"/><path d="M52 88h34M114 88h34" stroke-dasharray="2 4"/><path d="M146 20l14 0M153 13v14"/>',
  'relogio': '<circle cx="100" cy="60" r="44"/><circle cx="100" cy="60" r="38" stroke-dasharray="1 5.6"/><circle cx="100" cy="60" r="14"/><path d="M100 16v88M56 60h88M100 60l-30 18"/><circle cx="70" cy="78" r="2.5"/>',
  'escudo': '<path d="M100 14l38 14v28c0 26-17 44-38 52-21-8-38-26-38-52V28z"/><path d="M100 24l28 10v22c0 20-12 34-28 41" stroke-dasharray="2 4"/><path d="M84 60l11 11 22-24"/>',
  'quebra': '<rect x="40" y="44" width="46" height="32" rx="8"/><rect x="114" y="44" width="46" height="32" rx="8"/><path d="M86 60h8M106 60h8" /><path d="M97 50l6 20M100 36v-8M100 92v8M84 34l-5-6M116 86l5 6" stroke-dasharray="2 3"/>',
