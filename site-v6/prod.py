@@ -25,6 +25,9 @@ ROTAS = {
     'trabalhos.html': '/trabalhos', 'sobre.html': '/sobre', 'contacto.html': '/contacto',
     'blog.html': '/blog', 'blog-2.html': '/blog/pagina-2', 'blog-3.html': '/blog/pagina-3',
 }
+# páginas convertidas do v5 (artigos, casos, legais, ...), registadas pelo gerador
+if (OUT / 'rotas-v5.json').exists():
+    ROTAS.update(json.loads((OUT / 'rotas-v5.json').read_text()))
 # pasta em public/ de cada endereço
 PASTA = {r: ('inicio' if r == '/' else r.strip('/')) for r in ROTAS.values()}
 
@@ -150,6 +153,9 @@ def main():
             cab.append('<script type="application/ld+json">' + json.dumps(JSONLD, ensure_ascii=False) + '</script>')
         cab.append('<script async src="https://plausible.io/js/pa-2lRVurfYSTx4d-6iro9y0.js"></script>')
         cab.append('<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>')
+        if rota.startswith('/blog/') and not rota.startswith('/blog/pagina-'):
+            cab = [c.replace('content="website"', 'content="article"') for c in cab]
+        cab = [c for c in cab if not (('name="robots"' in c and 'name="robots"' in html) or ('og:locale' in c and 'og:locale' in html))]
         html = html.replace('__CSS__', '\n'.join(cab))
         html = html.replace('__JS__', f'<script src="{js_url}" defer></script>')
 

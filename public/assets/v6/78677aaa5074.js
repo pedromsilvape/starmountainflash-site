@@ -274,3 +274,18 @@
     } else err.textContent = 'Não foi possível enviar o pedido. Tente outra vez ou escreva para geral@starmountainflash.pt.'
   }))
 })()
+
+// índice do artigo: realça a secção atual e fecha no telemóvel ao escolher
+;
+(() => {
+  const tl = [...document.querySelectorAll('.ac-toc nav a')];
+  if (!tl.length) return;
+  const hs = tl.map(a => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+  const marca = () => { let k = 0; hs.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 160) k = i; }); tl.forEach((a, i) => a.classList.toggle('at', i === k)); };
+  addEventListener('scroll', marca, { passive: true }); marca();
+  const d = document.querySelector('.ac-toc details');
+  if (matchMedia('(max-width:900px)').matches) d.removeAttribute('open');
+  tl.forEach(a => a.addEventListener('click', () => { if (matchMedia('(max-width:900px)').matches) d.removeAttribute('open'); }));
+  const s = d.querySelector('summary');
+  s.addEventListener('click', e => { if (!matchMedia('(max-width:900px)').matches) e.preventDefault(); });
+})();
