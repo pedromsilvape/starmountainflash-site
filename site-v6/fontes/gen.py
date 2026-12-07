@@ -32,7 +32,7 @@ def nav(atual):
     dd += f'<a href="contacto.html"><span class="ic-dd">{ic("cal")}</span><span><b>Proposta visual</b><small>Gratuita, antes de decidir</small></span></a>'
     at = lambda h: ' class="at"' if h == atual else ''
     met_at = ' at' if atual in [m[0] for m in METODOS] + ['ferramentas.html'] else ''
-    emp_at = ' at' if atual in ['sobre.html', 'contacto.html', 'blog.html'] else ''
+    emp_at = ' at' if atual in ['sobre.html', 'contacto.html'] else ''
     return f'''<div class="aviso" id="aviso"><b>NOVO</b><a href="starmap.html">StarMap<span class="av-l">: veja numa semana para onde vai o tempo da sua equipa</span> →</a><button class="fx" aria-label="Fechar aviso" onclick="this.parentNode.classList.add(&quot;fechado&quot;)">✕</button></div>
 <nav class="nav" id="nav">
   <div class="wrap">
@@ -43,15 +43,17 @@ def nav(atual):
       </div>
       <a href="trabalhos.html"{at('trabalhos.html')}>Trabalhos</a>
       <div class="nav-dd emp{emp_at}"><button type="button" aria-haspopup="true">Empresa <svg viewBox="0 0 10 10"><path d="M2 3.5l3 3 3-3"/></svg></button>
-        <div class="dd dd-peq"><a href="sobre.html"><span class="ic-dd">{ic('pessoa')}</span><span><b>Sobre</b><small>Quem está por trás</small></span></a><a href="contacto.html"><span class="ic-dd">{ic('chat')}</span><span><b>Contacto</b><small>Reunião, WhatsApp ou email</small></span></a><a href="index.html#perguntas"><span class="ic-dd">{ic('lista')}</span><span><b>Perguntas</b><small>Respostas às dúvidas comuns</small></span></a><a href="blog.html"><span class="ic-dd">{ic('doc')}</span><span><b>Blog</b><small>Artigos sobre automação e sites</small></span></a></div>
+        <div class="dd dd-peq"><a href="sobre.html"><span class="ic-dd">{ic('pessoa')}</span><span><b>Sobre</b><small>Quem está por trás</small></span></a><a href="contacto.html"><span class="ic-dd">{ic('chat')}</span><span><b>Contacto</b><small>Reunião, WhatsApp ou email</small></span></a><a href="index.html#perguntas"><span class="ic-dd">{ic('lista')}</span><span><b>Perguntas</b><small>Respostas às dúvidas comuns</small></span></a></div>
       </div>
+      <a href="blog.html"{at('blog.html')}>Blog</a>
     </div>
-    <div class="nav-dir"><a class="btn btn-cla" href="contacto.html">Escrever</a><a class="btn btn-esc" href="contacto.html">Agendar reunião</a><button class="nav-menu" id="btnMenu">Menu</button></div>
+    <div class="nav-dir"><a class="nav-lang" href="__LANG__" hreflang="__LANGC__">__LANGTXT__</a><a class="btn btn-esc nav-cta" href="contacto.html">Agendar reunião <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="nav-menu" id="btnMenu">Menu</button></div>
   </div>
 </nav>
 <div class="painel" id="painel"><button id="fecharMenu">Fechar</button>
   <small>Métodos</small>{''.join(f'<a class="peq" href="{h}">{n}</a>' for h, n, d, c in METODOS)}<a class="peq" href="ferramentas.html">Ferramentas</a>
   <small>Empresa</small><a class="peq" href="trabalhos.html">Trabalhos</a><a class="peq" href="sobre.html">Sobre</a><a class="peq" href="blog.html">Blog</a><a class="peq" href="contacto.html">Contacto</a>
+  <small>Idioma</small><a class="peq" href="__LANG__" hreflang="__LANGC__">__LANGN__</a>
 </div>
 '''
 

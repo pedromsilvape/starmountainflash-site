@@ -164,6 +164,7 @@ T = {
 'Enviar pedido': 'Send request',
 'Equipa': 'Team',
 'Escolher…': 'Choose…',
+'Idioma': 'Language',
 'Escrever': 'Write',
 'Essencial, Ativo e Parceiro, consoante o que fica acompanhado.': 'Essential, Active and Partner, depending on what is covered.',
 'Esta semana': 'This week',

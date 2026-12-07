@@ -147,7 +147,7 @@ def main():
         pt_r = (rota[3:] or '/') if en else rota
         en_r = '/en' + ('' if rota == '/' else rota) if not en else rota
         tem_en = en_r in set(ROTAS.values())
-        html = html.replace('__LANG__', (pt_r if en else (en_r if tem_en else '/en'))).replace('__LANGC__', 'pt' if en else 'en').replace('__LANGN__', 'Português' if en else 'English')
+        html = html.replace('__LANG__', (pt_r if en else (en_r if tem_en else '/en'))).replace('__LANGC__', 'pt' if en else 'en').replace('__LANGN__', 'Português' if en else 'English').replace('__LANGTXT__', 'PT / <b>EN</b>' if en else '<b>PT</b> / EN')
 
         # <head>: estilos, fontes, SEO, ícones, Plausible
         canon = URL + ('/' if rota == '/' else rota)
