@@ -2,7 +2,10 @@
 # Sem menu (só o logo), uma só ação (marcar no calendário) e rodapé mínimo.
 def _lp_auto():
     marcar = lambda txt='Marcar a reunião gratuita', cls='btn-esc': f'<a class="btn {cls} lp-marcar" href="{BOOK}" target="_blank" rel="noopener">{txt} {SETA}</a>'
-    nota = '<p class="lp-nota rv d3">Online, 30 minutos. Escolhe o dia e a hora no calendário.</p>'
+    from urllib.parse import quote as _q
+    WA = 'https://wa.me/351937800553?text=' + _q('Olá Pedro, vi a página da reunião gratuita mas nenhum horário me dá jeito. Podemos combinar outro?')
+    alt = f'<p class="lp-alt">Nenhum horário lhe dá jeito? <a class="lp-wa" href="{WA}" target="_blank" rel="noopener">Envie mensagem por WhatsApp</a> e combinamos outro.</p>'
+    nota = '<p class="lp-nota rv d3">Online, 30 minutos. Escolhe o dia e a hora no calendário.</p>' + alt.replace('class="lp-alt"', 'class="lp-alt rv d3"')
     ok = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
     lst = lambda xs: ''.join(f'<li>{ok}<span>{x}</span></li>' for x in xs)
     body = ph('Reunião gratuita · 30 minutos',
@@ -46,7 +49,7 @@ def _lp_auto():
         ('Trabalham com empresas fora da Covilhã?', 'Sim. As reuniões são online e o registo do StarMap é feito numa plataforma web.'),
     ])
     body += f'''<section class="fc"><div class="wrap"><div class="fc-caixa rv">
-  <div class="fc-txt"><h2>Comece por saber <span class="sub">para onde vai o tempo.</span></h2><p>Marque a reunião gratuita de 30 minutos. Conversamos sobre a empresa e as tarefas que mais pesam à equipa.</p><div class="hero-ctas">{marcar()}</div></div>
+  <div class="fc-txt"><h2>Comece por saber <span class="sub">para onde vai o tempo.</span></h2><p>Marque a reunião gratuita de 30 minutos. Conversamos sobre a empresa e as tarefas que mais pesam à equipa.</p><div class="hero-ctas">{marcar()}</div>{alt}</div>
   <div class="fc-palco">{DASH}</div>
 </div></div></section>
 '''

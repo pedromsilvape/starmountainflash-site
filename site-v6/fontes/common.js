@@ -147,3 +147,5 @@ if (document.querySelector('[data-en]') && location.pathname.startsWith('/en')) 
 ;
 // marcação da reunião (landing de anúncios): regista o clique como conversão
 document.querySelectorAll('a.lp-marcar').forEach(a => a.addEventListener('click', () => { try { window.fbq && fbq('track', 'Schedule'); window.gtag && gtag('event', 'agendar_reuniao'); window.plausible && plausible('Agendar reuniao') } catch (e) {} }));
+;
+document.querySelectorAll('a.lp-wa').forEach(a => a.addEventListener('click', () => { try { window.fbq && fbq('track', 'Contact'); window.gtag && gtag('event', 'whatsapp_reuniao'); window.plausible && plausible('WhatsApp reuniao') } catch (e) {} }));
