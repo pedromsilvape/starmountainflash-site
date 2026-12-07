@@ -714,3 +714,6 @@ input,select,textarea{font-size:16px!important}
 @media (max-width:980px){.nav-lang{display:none}}
 .nav .nav-dd .dd{left:-20px;transform:translate(0,8px)}
 .nav .nav-dd:hover .dd,.nav .nav-dd.aberto .dd,.nav .nav-dd:focus-within .dd{transform:translate(0,0)}
+/* letra da nav igual ao resto do site */
+.nav-links>a,.nav-dd>button{font-family:var(--sans);font-size:14.5px;text-transform:none;letter-spacing:-.005em;color:var(--tinta)}
+.nav-lang{font-family:var(--sans);font-size:14px;letter-spacing:0}
