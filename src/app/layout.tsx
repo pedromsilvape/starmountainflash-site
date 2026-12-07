@@ -1,23 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import localFont from 'next/font/local';
-import Script from 'next/script';
-import '@/styles/globals.css';
-import CookieBanner from '@/components/chrome/CookieBanner';
-import { Rodape, Topo } from '@/components/novo/Chrome';
-import { JsonLd } from '@/components/Blocks';
-import { negocioLd } from '@/lib/seo';
 import { site } from '@/data/site';
-
-/** Onest alojada no próprio site (era servida pelo Google Fonts no protótipo). */
-const onest = localFont({
-  src: [
-    { path: '../fonts/onest-latin.woff2', weight: '400 600', style: 'normal' },
-    { path: '../fonts/onest-latin-ext.woff2', weight: '400 600', style: 'normal' },
-  ],
-  variable: '--font-onest',
-  display: 'swap',
-  fallback: ['-apple-system', 'Helvetica Neue', 'Helvetica', 'sans-serif'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -45,28 +27,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#04141C',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // As páginas do site são estáticas (public/, design v6). O React só serve a 404,
+  // que traz o seu próprio corpo, estilos e script (ver not-found.tsx).
   return (
-    <html lang="pt-PT" data-lang="pt" className={onest.variable} suppressHydrationWarning>
-      <body>
-        {/* Nav, menu do telemóvel e pop-up do novo design (iguais às páginas estáticas). */}
-        <Topo />
-        <div id="main">{children}</div>
-        <Rodape />
-        <CookieBanner />
-        <Script src="/assets/site/sf26.js" strategy="afterInteractive" />
-        <JsonLd data={negocioLd} />
-        {/* Plausible: medição de audiências sem cookies. */}
-        <Script src="https://plausible.io/js/pa-2lRVurfYSTx4d-6iro9y0.js" strategy="lazyOnload" />
-        <Script id="plausible-init" strategy="lazyOnload">
-          {`window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()`}
-        </Script>
-      </body>
+    <html lang="pt-PT" suppressHydrationWarning>
+      <body>{children}</body>
     </html>
   );
 }

@@ -124,3 +124,182 @@ for _s in sorted(_os.listdir(V5 + 'blog')):
     artigo(_s)
 
 open(OUT + 'rotas-v5.json', 'w').write(_json.dumps(ROTAS_V5, indent=1, ensure_ascii=False))
+
+# ---------- casos de estudo (/trabalhos/<slug>) ----------
+def _prefixa(html):
+    """Classes do v5 passam a c-*, para não colidirem com o CSS do v6."""
+    html = _re.sub(r'\s(data-split|data-cards|data-ramp|data-hi)(="[^"]*")?', '', html)
+    html = _re.sub(r'style="margin-top:3rem"', '', html)
+    return _re.sub(r'class="([^"]*)"', lambda m: 'class="' + ' '.join('c-' + c for c in m.group(1).split()) + '"', html)
+
+SETA_EXT = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+def caso(slug):
+    h = open(V5 + f'trabalhos/{slug}/index.html').read()
+    hero = _entre(h, 'id="hero"', '</section>')
+    h1 = _entre(hero, '<h1', '</h1>').split('>', 1)[1]
+    if '<br>' in h1:
+        a, b = h1.split('<br>', 1); h1 = f'{a} <span class="sub">{b}</span>'
+    lead = _entre(hero, '<p class="lead" data-hi>', '</p>')
+    ext = _re.search(r'<a href="([^"]+)" class="u"[^>]*>(.*?)</a>', hero)
+    shot = _re.search(r'<div class="shot"[^>]*><img class="on" src="([^"]+)"', hero).group(1)
+    url_txt = _re.sub(r'<[^>]+>', '', _entre(hero, '<span class="on">', '</span>'))
+    nome = _re.search(r'<span>([^<]+)</span></nav>', hero).group(1)
+    resto = h[h.index('</section>', h.index('id="hero"')) + 10:h.index('<div id="cwrap"')]
+    resto = resto.replace('<a class="pill d"', '<a class="btn btn-cla"').replace('↗', '').replace('href="/trabalhos/', 'href="/trabalhos/')
+    resto = _prefixa(resto)
+    resto = resto.replace('class="c-btn c-btn-cla"', 'class="btn btn-cla"')
+    resto = _re.sub(r'<section class="c-sec c-tight"><a class="c-nextw"', '<section class="c-sec c-fim"><a class="c-nextw"', resto)
+    ctas = ''
+    if ext:
+        ctas += f'<a class="btn btn-esc" href="{ext.group(1)}" target="_blank" rel="noopener">Ver {ext.group(2).replace("↗", "").strip()} {SETA_EXT}</a>'
+    ctas += '<a class="btn btn-cla" href="contacto.html#formulario">Pedir proposta visual</a>'
+    body = f'''<header class="ch"><div class="wrap">
+  <a class="voltar rv" href="trabalhos.html">‹ Todos os trabalhos</a>
+  <span class="ph-chip rv d1"><i>Caso</i>{nome}</span>
+  <h1 data-pal>{h1}</h1>
+  <p class="lead rv d2">{lead}</p>
+  <div class="hero-ctas rv d3">{ctas}</div>
+</div>
+<div class="wrap"><div class="ch-palco rv d3">{manchas('m-b')}<div class="ui cx ch-br"><div class="mini-b"><i></i><i></i><i></i><span>{url_txt}</span></div><img src="{shot}" alt="{nome}" loading="eager"></div></div></div></header>
+<div class="cs">{resto}</div>
+'''
+    body += fc_web()
+    fname = f'trabalhos--{slug}.html'
+    page(fname, _titulo(h), _meta_desc(h), 'trabalhos.html', body, _head_v5(h))
+    ROTAS_V5[fname] = f'/trabalhos/{slug}'
+
+for _s in ['ubi', 'planet-trading', 'studyos', 'beatriz-nunes']:
+    caso(_s)
+open(OUT + 'rotas-v5.json', 'w').write(_json.dumps(ROTAS_V5, indent=1, ensure_ascii=False))
+
+# ---------- páginas legais ----------
+def legal(slug):
+    h = open(V5 + f'{slug}/index.html').read()
+    hero = _entre(h, 'id="hero"', '</section>')
+    h1 = _entre(hero, '<h1', '</h1>').split('>', 1)[1]
+    if '<br>' in h1:
+        a, b = h1.split('<br>', 1); h1 = f'{a} <span class="sub">{b}</span>'
+    data = _re.sub(r'<[^>]+>', '', _entre(hero, '<div class="pmeta" data-hi>', '</div>'))
+    lead = _entre(hero, '<p class="lead" data-hi>', '</p>')
+    links = _re.findall(r'<a href="#([^"]+)">(?:<span>\d+</span>)?(.*?)</a>', _entre(hero, '<nav class="tc2', '</nav>'))
+    corpo = _entre(h, '<article class="prose legal">', '</article>')
+    corpo = _re.sub(r'\s+', ' ', corpo)
+    corpo = corpo.replace('<div class="lother"><span class="ey">', '<aside class="acta lother"><span class="acta-ey">').replace('</a></div></div>', '</a></div></aside>')
+    corpo = _tabelas(corpo)
+    body = f'''<header class="ah"><div class="wrap">
+  <span class="ph-chip rv"><i>Legal</i>{data}</span>
+  <h1 data-pal>{h1}</h1>
+  <p class="lead rv d2">{lead}</p>
+</div></header>
+<section class="ac"><div class="wrap ac-g">{toc(links, 'Nesta página')}<article class="prose legal">{corpo}</article></div></section>
+'''
+    fname = f'legal--{slug}.html'
+    page(fname, _titulo(h), _meta_desc(h), '', body, _head_v5(h))
+    ROTAS_V5[fname] = f'/{slug}'
+
+for _s in ['privacidade', 'cookies', 'termos', 'aviso-legal']:
+    legal(_s)
+
+# ---------- análise gratuita (página de anúncio) ----------
+OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+def form_analise(i):
+    return f'''<form class="ag-form ui" id="{i}" data-go="/analise-gratuita/obrigado" novalidate>
+  <p class="ag-form-t">Peça a sua análise gratuita</p>
+  <div class="campos">
+    <input name="website" type="text" required placeholder="Link do seu site (www.suaempresa.pt)" inputmode="url" autocomplete="url">
+    <input name="nome" required placeholder="Nome" autocomplete="name">
+    <input name="email" type="email" required placeholder="Email" autocomplete="email">
+  </div>
+  <button type="submit" class="btn btn-esc">Quero a minha análise gratuita {SETA}</button>
+  <p class="ag-nota">Sem custo e sem compromisso. Os dados servem só para preparar e enviar a análise. <a href="privacidade.html" target="_blank" rel="noopener">Privacidade</a>.</p>
+</form>'''
+
+def _ag():
+    h = open(V5 + 'analise-gratuita/index.html').read()
+    lst = lambda xs: ''.join(f'<li>{OK}<span>{x}</span></li>' for x in xs)
+    body = f'''<section class="hero ag-hero"><div class="hero-caixa ag-caixa">{manchas('m-c')}
+  <div class="ag-g">
+    <div class="ag-tx">
+      <span class="ph-chip rv"><i>Gratuita</i>Análise ao seu site · Sem compromisso</span>
+      <h1 data-pal>Descubra onde o seu site <span class="sub">está a perder clientes.</span></h1>
+      <p class="lead rv d2">Envie o link do seu site e receba, em até 3 dias úteis, um relatório em PDF com o que deve corrigir primeiro.</p>
+      <ul class="ag-lista rv d3">{lst(['Os 3 problemas que mais afastam clientes, assinalados no seu site', 'Nota de 0 a 10 em cinco áreas, com os números explicados', 'A correção de cada problema e o que pode resolver sozinho'])}</ul>
+      <p class="ag-av rv d3">Avaliações reais de clientes no <a href="https://www.trustpilot.com/review/starmountainflash.pt" target="_blank" rel="noopener">Trustpilot</a> e no <a href="https://www.google.com/search?kgmid=/g/11nvdc1v3n" target="_blank" rel="noopener">Google</a></p>
+    </div>
+    <div class="ag-fw rv d2" id="pedido">{form_analise('f1')}</div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <p class="etq rv">{ic('lista')}Sinais de alerta</p><h2 class="h2 rv d1">Reconhece algum destes? <span class="sub">Então vale a pena pedir a análise.</span></h2>
+  <div class="ag-3">
+    <div class="ag-c rv d1"><span class="ag-n">01</span><h3>Tem visitas, mas poucos contactos</h3><p>As pessoas entram no site e saem sem ligar, escrever ou pedir orçamento.</p></div>
+    <div class="ag-c rv d2"><span class="ag-n">02</span><h3>Não aparece no Google</h3><p>Quem procura o seu serviço na sua zona encontra primeiro a concorrência.</p></div>
+    <div class="ag-c rv d3"><span class="ag-n">03</span><h3>No telemóvel custa a usar</h3><p>O site demora a abrir ou obriga a fazer zoom para ler e encontrar o contacto.</p></div>
+  </div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <p class="etq rv">{ic('lista')}O que recebe</p><h2 class="h2 rv d1">Um relatório em PDF, <span class="sub">preparado para o seu site.</span></h2>
+  <p class="lead ag-lead rv d2">Cada afirmação é verificada no seu site e o relatório é revisto por mim antes de seguir.</p>
+  <div class="ag-4">
+    <div class="ag-c rv d1"><span class="ag-n">01</span><h3>Nota por área</h3><p>Uma nota global e cinco notas parciais, para saber onde o site está forte e onde falha.</p><ul>{lst(['Mensagem e primeira impressão', 'Contacto e conversão', 'Telemóvel e velocidade', 'Confiança e prova', 'Visibilidade no Google'])}</ul></div>
+    <div class="ag-c rv d2"><span class="ag-n">02</span><h3>Onde perde clientes</h3><p>Os três problemas com mais impacto, mostrados em capturas do seu próprio site.</p><ul>{lst(['Marcações feitas à mão', 'Análise na versão telemóvel', 'Começa pelo que já funciona'])}</ul></div>
+    <div class="ag-c rv d1"><span class="ag-n">03</span><h3>Números explicados</h3><p>Os valores técnicos são traduzidos, para os perceber sem ser da área.</p><ul>{lst(['Velocidade medida no PageSpeed', 'Comparação com dois concorrentes', 'Antes e depois do título'])}</ul></div>
+    <div class="ag-c rv d2"><span class="ag-n">04</span><h3>Como resolver</h3><p>A correção para cada problema, com o esforço que cada uma exige.</p><ul>{lst(['O que pode fazer já, sozinho', 'O que precisa de um profissional', 'Sem obrigação de contratar'])}</ul></div>
+  </div>
+  <div class="ag-cta rv"><a class="btn btn-esc" href="#pedido">Quero a minha análise gratuita ↑</a><small>Gratuita. Recebe o relatório em até 3 dias úteis.</small></div>
+</div></section>
+<section class="sec"><div class="wrap">
+  <p class="etq rv">{ic('lista')}Como funciona</p><h2 class="h2 rv d1">Três passos. <span class="sub">Menos de um minuto do seu tempo.</span></h2>
+  {fases([('Passo 1', 'Envie o link', 'Nome, email e site. Preencha o formulário. É tudo o que preciso para começar.'), ('Passo 2', 'Eu analiso', 'Vejo o seu site no telemóvel. Meço a velocidade, comparo com dois concorrentes locais e escolho os três problemas que mais clientes lhe estão a custar.'), ('Passo 3', 'Recebe o PDF', 'Em até 3 dias úteis. Chega ao seu email. Depois decide: corrige sozinho, pede-me ajuda ou não faz nada.')])}
+</div></section>
+<section class="sec"><div class="wrap">
+  <p class="etq rv">{ic('lista')}Clientes</p><h2 class="h2 rv d1">O que dizem <span class="sub">os clientes.</span></h2>
+  <div class="ag-3">
+    <figure class="ag-c ag-rev rv d1"><span class="ag-est">★★★★★ <em>Trustpilot</em></span><h3>Recomendo vivamente</h3><blockquote>“Impecavelmente bem feito o trabalho, sem falhas, com melhoramentos ao que se pede e se torna necessário. Recomendo vivamente! Profissional de excelência!”</blockquote><figcaption><i>JR</i><span><b>João Rebordão</b>Avaliação no Trustpilot</span></figcaption></figure>
+    <figure class="ag-c ag-rev rv d2"><span class="ag-est">★★★★★ <em>Trustpilot</em></span><h3>Excelente experiência do início ao fim!</h3><blockquote>“Fiquei muito satisfeito com o serviço da Star Mountain Flash. Todo o processo foi simples, rápido e profissional, desde o primeiro contacto até à conclusão do serviço.”</blockquote><figcaption><i>HP</i><span><b>Henrique Pereira</b>Avaliação no Trustpilot</span></figcaption></figure>
+    <figure class="ag-c ag-rev rv d3"><span class="ag-est">★★★★★ <em>Google</em></span><blockquote>“Uma experiência muito positiva com a Starmountain Flash. Destaco o profissionalismo, a simpatia e a qualidade do serviço prestado. Recomendo!”</blockquote><figcaption><i>DB</i><span><b>Débora Baêta</b>Avaliação no Google</span></figcaption></figure>
+  </div>
+</div></section>
+'''
+    body += faq2('Antes de <span class="sub">pedir a análise.</span>', _faq(h))
+    body += f'''<section class="fc"><div class="wrap"><div class="fc-caixa ag-fim rv">
+  <div class="fc-txt"><h2>O seu site está a trabalhar para si? <span class="sub">Descubra em 3 dias úteis.</span></h2>
+  <ul class="ag-lista">{lst(['Gratuita e sem compromisso', 'Preparada para o seu site e revista por mim', 'Relatório em PDF no seu email'])}</ul></div>
+  <div class="ag-fw">{form_analise('f2')}</div>
+</div></div></section>
+'''
+    page('analise-gratuita.html', _titulo(h), _meta_desc(h), '', body, _head_v5(h))
+    ROTAS_V5['analise-gratuita.html'] = '/analise-gratuita'
+
+    h = open(V5 + 'analise-gratuita/obrigado/index.html').read()
+    passos = [('01', 'Vejo o seu site no telemóvel e meço a velocidade'), ('02', 'Comparo-o com dois concorrentes locais'), ('03', 'Envio-lhe o relatório, revisto por mim')]
+    body = f'''<section class="hero"><div class="hero-caixa ag-ok">{manchas('m-c')}<div class="ag-ok-tx">
+  <span class="ag-okc rv">{OK}</span>
+  <span class="ph-chip rv d1"><i>Recebido</i>Pedido de análise</span>
+  <h1 data-pal>Obrigado. <span class="sub">A sua análise já está na minha lista.</span></h1>
+  <p class="lead rv d2">Recebe o relatório em PDF no seu email em até 3 dias úteis.</p>
+  <ol class="ag-passos rv d3">{''.join(f'<li><span>{n}</span>{t}</li>' for n, t in passos)}</ol>
+  <p class="ag-nota rv d3">Se não o vir na caixa de entrada, confirme a pasta de spam.</p>
+  <div class="hero-ctas rv d3"><a class="btn btn-cla" href="index.html">Conhecer a Starmountain Flash {SETA}</a></div>
+</div></div></section>
+'''
+    page('analise-obrigado.html', _titulo(h), _meta_desc(h), '', body, _head_v5(h))
+    ROTAS_V5['analise-obrigado.html'] = '/analise-gratuita/obrigado'
+_ag()
+open(OUT + 'rotas-v5.json', 'w').write(_json.dumps(ROTAS_V5, indent=1, ensure_ascii=False))
+
+# ---------- 404 (servida pelo not-found do Next, em PT ou EN conforme o endereço) ----------
+_atalhos = [('starmap.html', 'StarMap', 'Para onde vai o tempo da equipa.', 'Where your team\'s time goes.'),
+            ('starcadence.html', 'StarCadence', 'Automações construídas por etapas.', 'Automations built in stages.'),
+            ('starprism.html', 'StarPrism', 'Websites, a começar por uma proposta visual gratuita.', 'Websites, starting with a free visual proposal.'),
+            ('blog.html', 'Blog', 'Guias sobre automação, websites e visibilidade.', 'Guides on automation, websites and visibility.')]
+_cards = ''.join(f'<a class="e4-c rv d{i % 3 + 1}" href="{u}"><b>{t}</b><span data-pt="{pt}" data-en="{en}">{pt}</span><em>›</em></a>' for i, (u, t, pt, en) in enumerate(_atalhos))
+body = f'''<section class="hero"><div class="hero-caixa erro e4">
+  <div><b>404</b>
+  <h1 class="serif" data-pt="Esta página não existe." data-en="This page doesn't exist.">Esta página não existe.</h1>
+  <p class="lead" data-pt="O endereço pode estar mal escrito ou a página pode ter mudado de sítio. Estes são os caminhos mais usados." data-en="The address may be mistyped or the page may have moved. These are the most visited places.">O endereço pode estar mal escrito ou a página pode ter mudado de sítio. Estes são os caminhos mais usados.</p>
+  <div class="hero-ctas"><a class="btn btn-esc" href="index.html" data-pt="Página inicial" data-en="Home page">Página inicial</a><a class="btn btn-cla" href="contacto.html" data-pt="Falar comigo" data-en="Contact me">Falar comigo</a></div></div>
+</div></section>
+<section class="sec e4-sec"><div class="wrap"><div class="e4-g">{_cards}</div></div></section>
+'''
+page('404.html', 'Página não encontrada · Starmountain Flash', 'Esta página não existe.', '', body, '<meta name="robots" content="noindex, follow">')

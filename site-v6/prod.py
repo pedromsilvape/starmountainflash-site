@@ -24,6 +24,7 @@ ROTAS = {
     'starorbit.html': '/starorbit', 'starprism.html': '/starprism', 'ferramentas.html': '/ferramentas',
     'trabalhos.html': '/trabalhos', 'sobre.html': '/sobre', 'contacto.html': '/contacto',
     'blog.html': '/blog', 'blog-2.html': '/blog/pagina-2', 'blog-3.html': '/blog/pagina-3',
+    '404.html': '/404',
 }
 # páginas convertidas do v5 (artigos, casos, legais, ...), registadas pelo gerador
 if (OUT / 'rotas-v5.json').exists():
@@ -80,6 +81,16 @@ JSONLD = {
         {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': 'StarPrism', 'url': URL + '/starprism', 'description': 'Websites, a começar por uma proposta visual gratuita.'}},
     ]},
 }
+
+
+def escreve_404(html, css_url, js_url):
+    """A 404 é servida pelo not-found do Next: guarda o corpo da página v6 num módulo TypeScript."""
+    corpo = html[html.index('<body>') + 6:html.rindex('</body>')]
+    corpo = re.sub(r'<script src="/assets/v6/[^"]+" defer></script>', '', corpo).strip()
+    ts = ('// Gerado por site-v6/prod.py a partir da página 404 do site v6. Não editar à mão.\n'
+          f'export const CSS = {json.dumps(css_url)};\nexport const JS = {json.dumps(js_url)};\n'
+          f'export const CORPO = {json.dumps(corpo, ensure_ascii=False)};\n')
+    (RAIZ / 'src' / 'lib' / 'pagina404.ts').write_text(ts)
 
 
 def main():
@@ -159,6 +170,9 @@ def main():
         html = html.replace('__CSS__', '\n'.join(cab))
         html = html.replace('__JS__', f'<script src="{js_url}" defer></script>')
 
+        if rota == '/404':
+            escreve_404(html, css_url, js_url)
+            continue
         destino = PUB / PASTA[rota] / 'index.html'
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(html)

@@ -289,3 +289,9 @@
   const s = d.querySelector('summary');
   s.addEventListener('click', e => { if (!matchMedia('(max-width:900px)').matches) e.preventDefault(); });
 })();
+;
+// formulário da análise gratuita (o envio é feito pelo sfLp da medição)
+document.querySelectorAll('form[data-go]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); if (!f.checkValidity()) { f.reportValidity(); return } if (window.sfLp) { window.sfLp(f); return } location.href = f.dataset.go }));
+;
+// 404 em inglês quando o endereço começa por /en
+if (document.querySelector('[data-en]') && location.pathname.startsWith('/en')) { document.documentElement.lang = 'en'; document.title = 'Page not found · Starmountain Flash'; document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en }) }

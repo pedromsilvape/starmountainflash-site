@@ -158,7 +158,9 @@ CL = [('ubi', 'UBI', 'dei.ubi.pt', 'Site para uma iniciativa da Universidade da 
       ('diogo', 'Diogo Costa', 'coachdiogocosta.pt', 'Website para um personal trainer, com identidade própria.'),
       ('sara', 'Sara Marques', 'sararmarques.pt', 'Site e identidade visual para serviços administrativos.'),
       ('lgbt', 'UBI · LGBT Health', 'lgbthealth.ubi.pt', 'Outro dos três sites feitos para iniciativas da Universidade da Beira Interior.')]
-cl = ''.join(f'<a class="cl-c rv{" d1" if i % 2 else ""}" href="https://{u}" target="_blank" rel="noopener"><div class="img"><img src="{B64(imgs[k])}" alt="{n}" loading="lazy"></div><div class="tx"><span class="marca-c"><i>{n[0]}</i>{n}</span><h3>{d}</h3><span class="ver">Ver site ↗</span></div></a>' for i, (k, n, u, d) in enumerate(CL))
+CASO = {'ubi': 'trabalhos--ubi.html', 'planet': 'trabalhos--planet-trading.html', 'studyos': 'trabalhos--studyos.html', 'beatriz': 'trabalhos--beatriz-nunes.html', 'lgbt': 'trabalhos--ubi.html#lgbthealth'}
+def _cl_link(k, u): return f'href="{CASO[k]}"' if k in CASO else f'href="https://{u}" target="_blank" rel="noopener"'
+cl = ''.join(f'<a class="cl-c rv{" d1" if i % 2 else ""}" {_cl_link(k, u)}><div class="img"><img src="{B64(imgs[k])}" alt="{n}" loading="lazy"></div><div class="tx"><span class="marca-c"><i>{n[0]}</i>{n}</span><h3>{d}</h3><span class="ver">{"Ver o caso ›" if k in CASO else "Ver site ↗"}</span></div></a>' for i, (k, n, u, d) in enumerate(CL))
 body = ps('Trabalhos', 'Cada projeto <span class="sub">com identidade própria.</span>', 'Sites institucionais, landing pages, plataformas e redesigns. Nenhum parte de um modelo pronto.', '', '+8 projetos')
 body += f'<section class="pcorpo"><div class="wrap"><div class="cl">{cl}</div></div></section>'
 body += fc_web()
