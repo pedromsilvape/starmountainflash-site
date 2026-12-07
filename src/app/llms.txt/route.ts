@@ -78,7 +78,7 @@ export function GET() {
     ...faqs.flatMap((f) => [`**${f.q}**`, f.a, '']),
     '## English',
     '',
-    `An English version of some pages is available at ${u}/en. The Portuguese site is the up-to-date version.`,
+    `The whole site is also available in English at ${u}/en (${u}/en/starmap, ${u}/en/starcadence, ${u}/en/starorbit, ${u}/en/starprism).`,
     '',
     `Última atualização: ${dataPt(new Date().toISOString())}`,
     '',

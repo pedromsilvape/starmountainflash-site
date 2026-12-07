@@ -139,6 +139,15 @@ def main():
         html = html.replace('href="/#', 'href="/#')
         html = html.replace('https://starmountainflash.pt/blog/', '/blog/')
         html = re.sub(r'href="404"', 'href="/"', html)
+        en = rota == '/en' or rota.startswith('/en/')
+        if en:  # ligações internas de uma página inglesa vão para a versão inglesa, quando existe
+            rotas = set(ROTAS.values())
+            html = re.sub(r'href="(/(?!en\b|assets/|api/)[^"#?]*)([#?][^"]*)?"', lambda m: f'href="/en{m.group(1).rstrip("/") if m.group(1) != "/" else ""}{m.group(2) or ""}"' if ('/en' + (m.group(1) if m.group(1) != '/' else '')).rstrip('/') in rotas or m.group(1) == '/' else m.group(0), html)
+        # par PT/EN (hreflang e ligação de idioma no rodapé)
+        pt_r = (rota[3:] or '/') if en else rota
+        en_r = '/en' + ('' if rota == '/' else rota) if not en else rota
+        tem_en = en_r in set(ROTAS.values())
+        html = html.replace('__LANG__', (pt_r if en else (en_r if tem_en else '/en'))).replace('__LANGC__', 'pt' if en else 'en').replace('__LANGN__', 'Português' if en else 'English')
 
         # <head>: estilos, fontes, SEO, ícones, Plausible
         canon = URL + ('/' if rota == '/' else rota)
@@ -160,12 +169,16 @@ def main():
         ]
         cab += [f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>' for u in preload]
         cab.append(f'<link rel="stylesheet" href="{css_url}">')
-        if rota == '/':
+        if rota in ('/', '/en'):
             cab.append('<script type="application/ld+json">' + json.dumps(JSONLD, ensure_ascii=False) + '</script>')
         cab.append('<script async src="https://plausible.io/js/pa-2lRVurfYSTx4d-6iro9y0.js"></script>')
         cab.append('<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>')
-        if rota.startswith('/blog/') and not rota.startswith('/blog/pagina-'):
+        if re.match(r'^(/en)?/blog/(?!pagina-)', rota):
             cab = [c.replace('content="website"', 'content="article"') for c in cab]
+        if en:
+            cab = [c.replace('content="pt_PT"', 'content="en_GB"') for c in cab]
+        if tem_en and 'hreflang=' not in html:
+            cab += [f'<link rel="alternate" hreflang="pt-PT" href="{URL}{pt_r if pt_r != "/" else "/"}">', f'<link rel="alternate" hreflang="en" href="{URL}{en_r}">', f'<link rel="alternate" hreflang="x-default" href="{URL}{pt_r if pt_r != "/" else "/"}">']
         cab = [c for c in cab if not (('name="robots"' in c and 'name="robots"' in html) or ('og:locale' in c and 'og:locale' in html))]
         html = html.replace('__CSS__', '\n'.join(cab))
         html = html.replace('__JS__', f'<script src="{js_url}" defer></script>')
