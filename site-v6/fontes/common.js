@@ -1,5 +1,6 @@
 (() => {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const EN = (document.documentElement.lang || '').startsWith('en'), LOC = EN ? 'en-GB' : 'pt-PT'
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
   let lenis = null
   if (window.Lenis && !RM) { lenis = new Lenis({ duration: 1.1, easing: t => 1 - Math.pow(1 - t, 3) }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf) }; requestAnimationFrame(raf) }
@@ -30,7 +31,7 @@
   // registos a entrar (painel StarMap)
   const lin = $('#linhas')
   if (lin) {
-    const L = [['Copiar candidatos para o Excel','duplicado',45],['Responder a pedido de informação','repetido',12],['Marcar entrevista por email','repetido',18],['Atualizar mapa de encomendas','manual',35],['Enviar orçamento base','repetido',20],['Lançar faturas no programa','duplicado',40],['Preparar relatório semanal','manual',60]]
+    const L = EN ? [['Copy candidates into Excel','duplicate',45],['Answer an information request','repeated',12],['Book an interview by email','repeated',18],['Update the orders sheet','manual',35],['Send a standard quote','repeated',20],['Enter invoices in the software','duplicate',40],['Prepare the weekly report','manual',60]] : [['Copiar candidatos para o Excel','duplicado',45],['Responder a pedido de informação','repetido',12],['Marcar entrevista por email','repetido',18],['Atualizar mapa de encomendas','manual',35],['Enviar orçamento base','repetido',20],['Lançar faturas no programa','duplicado',40],['Preparar relatório semanal','manual',60]]
     let i = 0, tot = 31 * 60, n = 24
     const set = (id, v) => { const e = $(id); if (e) e.textContent = v }
     const add = anim => { const [t, c, m] = L[i++ % L.length]; const d = document.createElement('div'); d.className = 'tl' + (anim ? ' novo' : ''); d.innerHTML = `<span>${t}</span><span class="c">${c}</span><span>${m} min</span>`; lin.prepend(d); while (lin.children.length > 6) lin.lastChild.remove()
@@ -53,11 +54,11 @@
   const iP = $('#iP'), iH = $('#iH'), iC = $('#iC')
   if (iP && iH && iC) {
     let cur = { h: 0, f: 0, e: 0 }, alvo = { ...cur }, an = 0
-    const nf = v => Math.round(v).toLocaleString('pt-PT')
+    const nf = v => Math.round(v).toLocaleString(LOC)
     const pinta = el => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%')
     const passo = () => { let fim = true; for (const k of ['h', 'f', 'e']) { const d = alvo[k] - cur[k]; if (Math.abs(d) > (k === 'f' ? .005 : .5)) { cur[k] += d * .14; fim = false } else cur[k] = alvo[k] }
-      $('#rH').textContent = nf(cur.h); $('#rF').textContent = cur.f.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); $('#rE').textContent = nf(cur.e) + ' €'; an = fim ? 0 : requestAnimationFrame(passo) }
-    const calc = () => { const p = +iP.value, h = +iH.value, c = +iC.value; $('#oP').textContent = p; $('#oH').textContent = String(h).replace('.', ',') + ' h'; $('#oC').textContent = c + ' €'; [iP, iH, iC].forEach(pinta)
+      $('#rH').textContent = nf(cur.h); $('#rF').textContent = cur.f.toLocaleString(LOC, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); $('#rE').textContent = nf(cur.e) + ' €'; an = fim ? 0 : requestAnimationFrame(passo) }
+    const calc = () => { const p = +iP.value, h = +iH.value, c = +iC.value; $('#oP').textContent = p; $('#oH').textContent = (EN ? String(h) : String(h).replace('.', ',')) + ' h'; $('#oC').textContent = c + ' €'; [iP, iH, iC].forEach(pinta)
       const hr = p * h * 220; alvo = { h: hr, f: hr / 1760, e: hr * c }; if (!an) an = requestAnimationFrame(passo) }
     ;[iP, iH, iC].forEach(el => { el.addEventListener('input', calc); pinta(el) })
     const cio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { calc(); cio.disconnect() } }, { threshold: .3 }); cio.observe(iP.closest('section'))
@@ -108,8 +109,8 @@
     const v = n => (fm.querySelector(`[name="${n}"]`) || {}).value || ''
     const btn = fm.querySelector('button[type=submit]'), ok = fm.querySelector('.enviado')
     let err = fm.querySelector('.f-erro'); if (!err) { err = document.createElement('p'); err.className = 'f-erro'; err.setAttribute('role', 'alert'); (ok ? ok.parentNode : fm).insertBefore(err, ok || null) }
-    err.textContent = ''; if (btn) { btn.disabled = true; btn.dataset.t = btn.innerHTML; btn.textContent = 'A enviar…' }
-    let orig = 'Formulário ' + location.pathname
+    err.textContent = ''; if (btn) { btn.disabled = true; btn.dataset.t = btn.innerHTML; btn.textContent = EN ? 'Sending…' : 'A enviar…' }
+    let orig = (EN ? 'Form ' : 'Formulário ') + location.pathname
     try { const o = JSON.parse(sessionStorage.getItem('smf-orig') || '{}'); if (o.e && o.e !== location.pathname) orig += ' · entrada ' + o.e; if (o.u) orig += ' · utm ' + o.u; else if (o.r) orig += ' · ref ' + o.r } catch (x) {}
     const body = { nome: v('nome'), empresa: v('empresa'), email: v('email'), telefone: v('telefone'), servico: v('servico').slice(0, 60), mensagem: v('mensagem'), origem: orig.slice(0, 120), website: v('website') }
     let sucesso = false
@@ -119,7 +120,7 @@
       fm.querySelectorAll('input:not([type=hidden]),textarea').forEach(i => { i.value = '' }); fm.querySelectorAll('select').forEach(s => { s.selectedIndex = 0 })
       if (ok) ok.style.display = 'block'
       try { if (window.gtag) gtag('event', 'generate_lead', { servico: body.servico || 'Geral' }); if (window.fbq) fbq('track', 'Lead', { content_name: body.servico || 'Geral' }) } catch (x) {}
-    } else err.textContent = 'Não foi possível enviar o pedido. Tente outra vez ou escreva para geral@starmountainflash.pt.'
+    } else err.textContent = EN ? 'The request could not be sent. Please try again or write to geral@starmountainflash.pt.' : 'Não foi possível enviar o pedido. Tente outra vez ou escreva para geral@starmountainflash.pt.'
   }))
 })()
 

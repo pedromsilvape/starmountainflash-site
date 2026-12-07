@@ -79,10 +79,13 @@ def cartao_art(r, i=0):
 ART_EXTRA = {'quanto-custa-automacao-ia-empresa': ('barras', 'm-b'), 'quanto-custa-um-site-pme-portugal': ('janela', 'm-c')}
 POR_SLUG = {r[4]: r for r in ART}
 
-def artigo(slug):
-    h = open(V5 + f'blog/{slug}/index.html').read()
+def artigo(slug, en=False):
+    L = 'en/' if en else ''
+    h = open(V5 + f'{L}blog/{slug}/index.html').read()
     hero = _entre(h, 'id="hero"', '</section>')
     cat = _re.sub(r'<[^>]+>', '', _entre(hero, '<span class="mono eb" data-hi>', '</span>')).strip()
+    cat_ver = cat
+    cat = {'Automation': 'Automação', 'SEO and AI': 'SEO and AI'.replace('SEO and AI', 'SEO e IA')}.get(cat, cat)
     titulo = _re.sub(r'<[^>]+>', '', _entre(hero, '<h1', '</h1>').split('>', 1)[1]).strip()
     pm = _re.findall(r'<span>(.*?)</span>', _entre(hero, '<div class="pmeta" data-hi>', '</div>'))
     data, leitura = pm[0], (pm[1] if len(pm) > 1 else '')
@@ -99,7 +102,7 @@ def artigo(slug):
         links = _re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', corpo)
     body = f'''<header class="ah"><div class="wrap">
   <a class="voltar rv" href="blog.html">‹ Voltar ao blog</a>
-  <div class="ah-meta rv d1"><span>{TAGI}{cat}</span><span>{CAL}<time datetime="{iso}">{data}</time></span>{f"<span>{leitura}</span>" if leitura else ""}</div>
+  <div class="ah-meta rv d1"><span>{TAGI}{cat_ver}</span><span>{CAL}<time datetime="{iso}">{data}</time></span>{f"<span>{leitura}</span>" if leitura else ""}</div>
   <h1 data-pal>{titulo}</h1>
   <p class="lead rv d2">{lead}</p>
   <div class="ah-img rv d3">{manchas(c)}<svg class="art" viewBox="0 0 200 120">{ART_SVG[a]}</svg></div>
@@ -115,9 +118,10 @@ def artigo(slug):
   <div class="bg bg-rel">{''.join(cartao_art(r, i) for i, r in enumerate(rel))}</div></div></section>
 '''
     body += fc_web() if cat == 'Websites' else fc()
-    fname = f'blog--{slug}.html'
+    fname = f'{"en--" if en else ""}blog--{slug}.html'
     page(fname, _titulo(h), _meta_desc(h), 'blog.html', body, _head_v5(h))
-    ROTAS_V5[fname] = f'/blog/{slug}'
+    ROTAS_V5[fname] = f'{"/en" if en else ""}/blog/{slug}'
+    return fname
 
 import os as _os
 for _s in sorted(_os.listdir(V5 + 'blog')):
@@ -133,8 +137,8 @@ def _prefixa(html):
     return _re.sub(r'class="([^"]*)"', lambda m: 'class="' + ' '.join('c-' + c for c in m.group(1).split()) + '"', html)
 
 SETA_EXT = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>'
-def caso(slug):
-    h = open(V5 + f'trabalhos/{slug}/index.html').read()
+def caso(slug, en=False):
+    h = open(V5 + f'{"en/" if en else ""}trabalhos/{slug}/index.html').read()
     hero = _entre(h, 'id="hero"', '</section>')
     h1 = _entre(hero, '<h1', '</h1>').split('>', 1)[1]
     if '<br>' in h1:
@@ -151,7 +155,7 @@ def caso(slug):
     resto = _re.sub(r'<section class="c-sec c-tight"><a class="c-nextw"', '<section class="c-sec c-fim"><a class="c-nextw"', resto)
     ctas = ''
     if ext:
-        ctas += f'<a class="btn btn-esc" href="{ext.group(1)}" target="_blank" rel="noopener">Ver {ext.group(2).replace("↗", "").strip()} {SETA_EXT}</a>'
+        ctas += f'<a class="btn btn-esc" href="{ext.group(1)}" target="_blank" rel="noopener">{"See" if en else "Ver"} {ext.group(2).replace("↗", "").strip()} {SETA_EXT}</a>'
     ctas += '<a class="btn btn-cla" href="contacto.html#formulario">Pedir proposta visual</a>'
     body = f'''<header class="ch"><div class="wrap">
   <a class="voltar rv" href="trabalhos.html">‹ Todos os trabalhos</a>
@@ -164,17 +168,18 @@ def caso(slug):
 <div class="cs">{resto}</div>
 '''
     body += fc_web()
-    fname = f'trabalhos--{slug}.html'
+    fname = f'{"en--" if en else ""}trabalhos--{slug}.html'
     page(fname, _titulo(h), _meta_desc(h), 'trabalhos.html', body, _head_v5(h))
-    ROTAS_V5[fname] = f'/trabalhos/{slug}'
+    ROTAS_V5[fname] = f'{"/en" if en else ""}/trabalhos/{slug}'
+    return fname
 
 for _s in ['ubi', 'planet-trading', 'studyos', 'beatriz-nunes']:
     caso(_s)
 open(OUT + 'rotas-v5.json', 'w').write(_json.dumps(ROTAS_V5, indent=1, ensure_ascii=False))
 
 # ---------- páginas legais ----------
-def legal(slug):
-    h = open(V5 + f'{slug}/index.html').read()
+def legal(slug, en=False):
+    h = open(V5 + f'{"en/" if en else ""}{slug}/index.html').read()
     hero = _entre(h, 'id="hero"', '</section>')
     h1 = _entre(hero, '<h1', '</h1>').split('>', 1)[1]
     if '<br>' in h1:
@@ -193,9 +198,10 @@ def legal(slug):
 </div></header>
 <section class="ac"><div class="wrap ac-g">{toc(links, 'Nesta página')}<article class="prose legal">{corpo}</article></div></section>
 '''
-    fname = f'legal--{slug}.html'
+    fname = f'{"en--" if en else ""}legal--{slug}.html'
     page(fname, _titulo(h), _meta_desc(h), '', body, _head_v5(h))
-    ROTAS_V5[fname] = f'/{slug}'
+    ROTAS_V5[fname] = f'{"/en" if en else ""}/{slug}'
+    return fname
 
 for _s in ['privacidade', 'cookies', 'termos', 'aviso-legal']:
     legal(_s)

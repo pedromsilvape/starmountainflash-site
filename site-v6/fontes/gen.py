@@ -65,9 +65,9 @@ FOOTER = '''<footer>
       <div><h4>Métodos</h4><ul><li><a href="starmap.html">StarMap</a></li><li><a href="starcadence.html">StarCadence</a></li><li><a href="starorbit.html">StarOrbit</a></li><li><a href="starprism.html">StarPrism</a></li></ul></div>
       <div><h4>Empresa</h4><ul><li><a href="sobre.html">Sobre</a></li><li><a href="trabalhos.html">Trabalhos</a></li><li><a href="contacto.html">Contacto</a></li></ul></div>
       <div><h4>Recursos</h4><ul><li><a href="blog.html">Blog</a></li><li><a href="ferramentas.html">Ferramentas</a></li><li><a href="index.html#perguntas">Perguntas</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#">Privacidade</a></li><li><a href="#">Cookies</a></li><li><a href="#">Termos</a></li><li><a href="#">Aviso legal</a></li><li><a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="privacidade.html">Privacidade</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="termos.html">Termos</a></li><li><a href="aviso-legal.html">Aviso legal</a></li><li><a href="https://www.livroreclamacoes.pt">Livro de Reclamações</a></li></ul></div>
     </div>
-    <div class="legal"><span>© 2026 Starmountain Flash. Todos os direitos reservados.</span><span>Covilhã · Serra da Estrela</span></div>
+    <div class="legal"><span>© 2026 Starmountain Flash. Todos os direitos reservados.</span><span>Covilhã · Serra da Estrela · <a class="lang" href="__LANG__" lang="__LANGC__">__LANGN__</a></span></div>
   </div>
 </footer>
 '''
@@ -178,5 +178,5 @@ def page(fname, title, desc, atual, body, head=''):
     html = liga_marcacao(html)
     open(OUT + fname, 'w').write(html)
 
-exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read())
+exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read() + open(F + 'pages_en.py').read())
 print(sorted(os.listdir(OUT)))

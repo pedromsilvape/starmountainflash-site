@@ -46,6 +46,14 @@ const nextConfig: NextConfig = {
       { source: '/assistente-interno', destination: '/starcadence', statusCode: 301 },
       { source: '/visibilidade-ia', destination: '/starprism', statusCode: 301 },
       { source: '/avaliacoes-google', destination: '/starprism', statusCode: 301 },
+      // Versão inglesa no design v6 (07/12/2026): os mesmos métodos em /en.
+      { source: '/en/automacoes', destination: '/en/starcadence', statusCode: 301 },
+      { source: '/en/websites', destination: '/en/starprism', statusCode: 301 },
+      { source: '/en/lojas-online', destination: '/en/starprism', statusCode: 301 },
+      { source: '/en/metodo', destination: '/en/starmap', statusCode: 301 },
+      { source: '/en/assistente-interno', destination: '/en/starcadence', statusCode: 301 },
+      { source: '/en/visibilidade-ia', destination: '/en/starprism', statusCode: 301 },
+      { source: '/en/avaliacoes-google', destination: '/en/starprism', statusCode: 301 },
       // IA privada passou a chamar-se Assistente interno (30/10/2026).
       { source: '/ia-privada', destination: '/starcadence', statusCode: 301 },
       // O HTML de base não deve ser indexado pelo seu endereço interno.
