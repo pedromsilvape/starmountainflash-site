@@ -1245,3 +1245,11 @@ input,select,textarea{font-size:16px!important}
 /* letra da nav igual ao resto do site */
 .nav-links>a,.nav-dd>button{font-family:var(--sans);font-size:14.5px;text-transform:none;letter-spacing:-.005em;color:var(--tinta)}
 .nav-lang{font-family:var(--sans);font-size:14px;letter-spacing:0}
+/* landing pages de anúncios */
+.lp-top .wrap{justify-content:center}
+.lp-top .logo{position:static;transform:none}
+.lp-ft{padding:28px 0 36px;border-top:1px solid var(--linha);margin-top:48px;font-size:13px;color:var(--tinta-3)}
+.lp-ft .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.lp-ft div{display:flex;gap:18px;flex-wrap:wrap}
+.lp-ft a:hover{color:var(--tinta)}
+@media (max-width:600px){.lp-ft .wrap{flex-direction:column}.lp-ft a{padding:6px 0}}

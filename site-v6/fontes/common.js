@@ -14,7 +14,7 @@
   if (dd) { dd.querySelector('button').addEventListener('click', e => { e.stopPropagation(); dd.classList.toggle('aberto') }); addEventListener('click', () => dd.classList.remove('aberto')) }
   // âncoras na mesma página
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2) return; const el = $(id); if (!el) return; e.preventDefault(); fecha(); lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: 'smooth' }) }))
-  addEventListener('scroll', () => $('#nav').classList.toggle('sombra', scrollY > 40), { passive: true })
+  addEventListener('scroll', () => { const n = $('#nav'); n && n.classList.toggle('sombra', scrollY > 40) }, { passive: true })
 
   // revelação
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { threshold: .12 })
