@@ -186,5 +186,5 @@ def page(fname, title, desc, atual, body, head='', lp=False):
     html = liga_marcacao(html)
     open(OUT + fname, 'w').write(html)
 
-exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read() + open(F + 'pages_en.py').read())
+exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read() + open(F + 'pages_lp.py').read() + open(F + 'pages_en.py').read())
 print(sorted(os.listdir(OUT)))

@@ -285,7 +285,7 @@ def _ag():
   <div class="ag-fw">{form_analise('f2')}</div>
 </div></div></section>
 '''
-    page('analise-gratuita.html', _titulo(h), _meta_desc(h), '', body, _head_v5(h), lp=True)
+    page('analise-gratuita.html', _titulo(h), _meta_desc(h), '', body, _head_v5(h))
     ROTAS_V5['analise-gratuita.html'] = '/analise-gratuita'
 
     h = open(V5 + 'analise-gratuita/obrigado/index.html').read()
@@ -300,7 +300,7 @@ def _ag():
   <div class="hero-ctas rv d3"><a class="btn btn-cla" href="index.html">Conhecer a Starmountain Flash {SETA}</a></div>
 </div></div></section>
 '''
-    page('analise-obrigado.html', _titulo(h), _meta_desc(h), '', body, _head_v5(h), lp=True)
+    page('analise-obrigado.html', _titulo(h), _meta_desc(h), '', body, _head_v5(h))
     ROTAS_V5['analise-obrigado.html'] = '/analise-gratuita/obrigado'
 _ag()
 open(OUT + 'rotas-v5.json', 'w').write(_json.dumps(ROTAS_V5, indent=1, ensure_ascii=False))

@@ -296,3 +296,6 @@ document.querySelectorAll('form[data-go]').forEach(f => f.addEventListener('subm
 ;
 // 404 em inglês quando o endereço começa por /en
 if (document.querySelector('[data-en]') && location.pathname.startsWith('/en')) { document.documentElement.lang = 'en'; document.title = 'Page not found · Starmountain Flash'; document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en }) }
+;
+// marcação da reunião (landing de anúncios): regista o clique como conversão
+document.querySelectorAll('a.lp-marcar').forEach(a => a.addEventListener('click', () => { try { window.fbq && fbq('track', 'Schedule'); window.gtag && gtag('event', 'agendar_reuniao'); window.plausible && plausible('Agendar reuniao') } catch (e) {} }));
