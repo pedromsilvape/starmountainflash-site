@@ -151,7 +151,7 @@ def liga_marcacao(html):
         return a
     return re.sub(r'<a [^>]*>(?:(?!</a>).)*</a>', troca, html, flags=re.S)
 
-def page(fname, title, desc, atual, body):
+def page(fname, title, desc, atual, body, head=''):
     html = f'''<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -160,6 +160,7 @@ def page(fname, title, desc, atual, body):
 <title>{title}</title>
 <link rel="icon" type="image/svg+xml" href="{FAV}">
 <meta name="description" content="{desc}">
+{head}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -177,5 +178,5 @@ def page(fname, title, desc, atual, body):
     html = liga_marcacao(html)
     open(OUT + fname, 'w').write(html)
 
-exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read())
+exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read())
 print(sorted(os.listdir(OUT)))
