@@ -78,6 +78,15 @@ def cartao_art(r, i=0):
 # artigos que existem mas não aparecem na listagem (decisão pendente sobre preços)
 ART_EXTRA = {'quanto-custa-automacao-ia-empresa': ('barras', 'm-b'), 'quanto-custa-um-site-pme-portugal': ('janela', 'm-c')}
 POR_SLUG = {r[4]: r for r in ART}
+# chamadas próprias de alguns artigos (posição -> eyebrow, título, texto, botão, destino)
+CTA_ART = {
+    ('email-empresa-ia', False): {
+        'meio': ('Email da empresa', 'Quantas horas passa a tua equipa a responder ao mesmo email?', 'Descobre numa semana, com o StarMap, onde está o trabalho repetido.', 'Conhecer o StarMap', 'starmap.html'),
+        'fim': ('StarMap', 'Antes de automatizar o email, vê para onde vai o tempo.', 'Uma semana de registo e um relatório com o que vale a pena automatizar primeiro, e porquê.', 'Conhecer o StarMap', 'starmap.html')},
+    ('email-empresa-ia', True): {
+        'meio': ('Company email', 'How many hours does your team spend answering the same email?', 'Find out in one week, with StarMap, where the repeated work is.', 'Discover StarMap', '/en/starmap'),
+        'fim': ('StarMap', 'Before you automate email, see where the time goes.', 'One week of logging and a report on what is worth automating first, and why.', 'Discover StarMap', '/en/starmap')},
+}
 
 def artigo(slug, en=False):
     L = 'en/' if en else ''
@@ -92,6 +101,8 @@ def artigo(slug, en=False):
     lead = _entre(hero, '<p class="lead" data-hi>', '</p>')
     links = _re.findall(r'<a href="#([^"]+)">(?:<span>\d+</span>)?(.*?)</a>', _entre(hero, '<nav class="tc2', '</nav>')) if 'tc2' in hero else []
     corpo = _entre(h, '<article class="prose">', '</article>')
+    for pos, (ey, t, pp, lab, alvo) in CTA_ART.get((slug, en), {}).items():
+        corpo = _re.sub(rf'<aside class="bcta {pos}">.*?</aside>', lambda m: f'<aside class="bcta {pos}"><span class="ey">{ey}</span><p class="t">{t}</p><p class="p">{pp}</p><a href="{alvo}">{lab}</a></aside>', corpo, flags=_re.S)
     corpo = _tabelas(_ctas(corpo))
     if slug in POR_SLUG:
         iso, _, _, _, _, a, c = POR_SLUG[slug]

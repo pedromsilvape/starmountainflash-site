@@ -638,6 +638,7 @@ T = {
 T_FRASE = {'Artigos ': 'Related ', 'Perguntas ': 'Questions ', 'Agendar reunião ': 'Book a meeting '}
 MESES = {'jan.': 'Jan', 'fev.': 'Feb', 'mar.': 'Mar', 'abr.': 'Apr', 'mai.': 'May', 'jun.': 'Jun', 'jul.': 'Jul', 'ago.': 'Aug', 'set.': 'Sep', 'out.': 'Oct', 'nov.': 'Nov', 'dez.': 'Dec'}
 T.update({
+'Email da empresa com IA: triagem, respostas repetidas e anexos sem trabalho manual': 'Company email with AI: sorting, repeated replies and attachments without manual work',
 'Análise gratuita ao seu site · Starmountain Flash': 'Free website review · Starmountain Flash',
 'Envie o link do seu site e receba, em até 3 dias úteis, um relatório em PDF com o que deve corrigir primeiro. Gratuita e sem compromisso.': 'Send your website link and get, within 3 working days, a PDF report with what to fix first. Free and no commitment.',
 'Pedido recebido · Starmountain Flash': 'Request received · Starmountain Flash',
