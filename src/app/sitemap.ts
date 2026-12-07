@@ -19,15 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const paginas: [string, number, Freq][] = [
     ['', 1, 'monthly'],
-    ['/websites', 0.9, 'monthly'],
-    ['/lojas-online', 0.9, 'monthly'],
-    ['/automacoes', 0.9, 'monthly'],
     ['/starmap', 0.9, 'monthly'],
-    ['/visibilidade-ia', 0.9, 'monthly'],
-    ['/avaliacoes-google', 0.9, 'monthly'],
-    ['/assistente-interno', 0.9, 'monthly'],
     ['/sobre', 0.8, 'yearly'],
-    ['/metodo', 0.8, 'yearly'],
     ['/contacto', 0.8, 'yearly'],
     ['/trabalhos', 0.7, 'monthly'],
     ['/blog', 0.6, 'weekly'],
@@ -37,8 +30,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/aviso-legal', 0.2, 'yearly'],
   ];
 
+  /** Páginas só em português (site v6, sem versão inglesa por agora). */
+  const soPt: [string, number, Freq][] = [
+    ['/starcadence', 0.9, 'monthly'],
+    ['/starorbit', 0.8, 'monthly'],
+    ['/starprism', 0.9, 'monthly'],
+    ['/ferramentas', 0.6, 'monthly'],
+  ];
+
   return [
     ...paginas.flatMap(([c, p, f]) => par(c, p, f)),
+    ...soPt.map(([c, priority, changeFrequency]) => ({ url: site.url + c, lastModified: agora, changeFrequency, priority })),
     ...trabalhosPublicados.flatMap((t) => par('/trabalhos/' + t.slug, 0.6, 'yearly')),
     ...todosOsPosts().flatMap((p) =>
       temTraducao(p.slug, 'en')
