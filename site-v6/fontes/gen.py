@@ -153,7 +153,13 @@ def liga_marcacao(html):
         return a
     return re.sub(r'<a [^>]*>(?:(?!</a>).)*</a>', troca, html, flags=re.S)
 
-def page(fname, title, desc, atual, body, head=''):
+# landing pages de anúncios: só o logo em cima (sem ligação) e rodapé mínimo com os links legais
+LP_NAV = '<header class="nav lp-top" id="nav"><div class="wrap">__LOGO_LP__</div></header>'
+LP_FOOTER = '<footer class="lp-ft"><div class="wrap"><span>© 2026 Starmountain Flash</span><div><a href="privacidade.html">Privacidade</a><a href="cookies.html">Cookies</a><a href="termos.html">Termos</a><a href="aviso-legal.html">Aviso legal</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></div></div></footer>'
+
+import re as _re0
+_re_lp = _re0.compile(r'<a href="[^"]*" class="logo"[^>]*?((?: aria-label="[^"]*")?>.*)</a>$', _re0.S)
+def page(fname, title, desc, atual, body, head='', lp=False):
     html = f'''<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -169,16 +175,16 @@ def page(fname, title, desc, atual, body, head=''):
 <style>{CSS}</style>
 </head>
 <body>
-{nav(atual)}
+{LP_NAV if lp else nav(atual)}
 {body}
-{FOOTER}
+{LP_FOOTER if lp else FOOTER}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>{JS}</script>
 </body>
 </html>'''
-    html = html.replace('__LOGO__', LOGO).replace('__MINIS__', MINIS).replace('__FOTO__', FOTO)
+    html = html.replace('__LOGO_LP__', _re_lp.sub(r'<div class="logo"\1</div>', LOGO, 1)).replace('__LOGO__', LOGO).replace('__MINIS__', MINIS).replace('__FOTO__', FOTO)
     html = liga_marcacao(html)
     open(OUT + fname, 'w').write(html)
 
-exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read() + open(F + 'pages_en.py').read())
+exec(open(F + 'pages_head.py').read() + open(F + 'pages_sub.py').read() + open(F + 'pages_v5.py').read() + open(F + 'pages_lp.py').read() + open(F + 'pages_en.py').read())
 print(sorted(os.listdir(OUT)))

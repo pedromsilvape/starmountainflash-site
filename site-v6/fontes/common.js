@@ -14,7 +14,7 @@
   if (dd) { dd.querySelector('button').addEventListener('click', e => { e.stopPropagation(); dd.classList.toggle('aberto') }); addEventListener('click', () => dd.classList.remove('aberto')) }
   // âncoras na mesma página
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2) return; const el = $(id); if (!el) return; e.preventDefault(); fecha(); lenis ? lenis.scrollTo(el, { offset: -70 }) : el.scrollIntoView({ behavior: 'smooth' }) }))
-  addEventListener('scroll', () => $('#nav').classList.toggle('sombra', scrollY > 40), { passive: true })
+  addEventListener('scroll', () => { const n = $('#nav'); n && n.classList.toggle('sombra', scrollY > 40) }, { passive: true })
 
   // revelação
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { threshold: .12 })
@@ -144,3 +144,8 @@ document.querySelectorAll('form[data-go]').forEach(f => f.addEventListener('subm
 ;
 // 404 em inglês quando o endereço começa por /en
 if (document.querySelector('[data-en]') && location.pathname.startsWith('/en')) { document.documentElement.lang = 'en'; document.title = 'Page not found · Starmountain Flash'; document.querySelectorAll('[data-en]').forEach(e => { e.textContent = e.dataset.en }) }
+;
+// marcação da reunião (landing de anúncios): regista o clique como conversão
+document.querySelectorAll('a.lp-marcar').forEach(a => a.addEventListener('click', () => { try { window.fbq && fbq('track', 'Schedule'); window.gtag && gtag('event', 'agendar_reuniao'); window.plausible && plausible('Agendar reuniao') } catch (e) {} }));
+;
+document.querySelectorAll('a.lp-wa').forEach(a => a.addEventListener('click', () => { try { window.fbq && fbq('track', 'Contact'); window.gtag && gtag('event', 'whatsapp_reuniao'); window.plausible && plausible('WhatsApp reuniao') } catch (e) {} }));
