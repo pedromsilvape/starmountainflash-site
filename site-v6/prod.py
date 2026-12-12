@@ -24,7 +24,7 @@ ROTAS = {
     'starorbit.html': '/starorbit', 'starprism.html': '/starprism', 'ferramentas.html': '/ferramentas',
     'trabalhos.html': '/trabalhos', 'sobre.html': '/sobre', 'contacto.html': '/contacto',
     'blog.html': '/blog', 'blog-2.html': '/blog/pagina-2', 'blog-3.html': '/blog/pagina-3',
-    '404.html': '/404',
+    'reuniao.html': '/reuniao', '404.html': '/404',
 }
 # páginas convertidas do v5 (artigos, casos, legais, ...), registadas pelo gerador
 if (OUT / 'rotas-v5.json').exists():

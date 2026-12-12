@@ -303,3 +303,15 @@ for n, grupo in enumerate(paginas, 1):
 # ---------- 404 ----------
 body = f'''<section class="hero"><div class="hero-caixa erro" style="padding:80px 24px"><div><b>404</b><h1 class="serif" style="font-size:40px;margin-top:10px">Esta página não existe.</h1><p class="lead" style="margin:16px auto 0;text-align:center">Pode ter mudado de sítio. Comece pela página inicial ou veja os métodos.</p><div class="hero-ctas" style="justify-content:center"><a class="btn btn-esc" href="index.html">Página inicial {SETA}</a><a class="btn btn-cla" href="starmap.html">Ver o StarMap</a></div></div></div></section>'''
 page('404.html', 'Página não encontrada · Starmountain Flash', 'Página não encontrada.', '', body)
+
+# ---------- Reunião (link da bio: starmountainflash.pt/reuniao) ----------
+# Agenda de marcações do Google Calendar embutida. EMBED = link de "Incorporar no site"
+# (Google Calendar > agenda de marcações > Partilhar > Website embed), termina em ?gv=true.
+EMBED = BOOK
+body = ps('Reunião', 'Escolha o dia <span class="sub">e a hora.</span>', '30 minutos, online. Conversamos sobre a empresa e as tarefas que mais pesam à equipa, e sai a saber por onde faz sentido começar.', '', 'Agenda')
+body += f'''<section class="pcorpo reuniao"><div class="wrap">
+  <div class="agenda rv d1"><iframe src="{EMBED}" title="Marcar reunião com a Starmountain Flash" loading="lazy"></iframe></div>
+  <p class="agenda-nota rv">A agenda não abre? <a href="{BOOK}" target="_blank" rel="noopener">Marque aqui, numa página nova</a>, ou fale pelo <a href="https://wa.me/351937800553">WhatsApp</a>.</p>
+</div></section>
+'''
+page('reuniao.html', 'Agendar reunião · Starmountain Flash', 'Marque uma reunião de 30 minutos, online, com a Starmountain Flash.', 'contacto.html', body, '<meta name="robots" content="noindex, follow">')
