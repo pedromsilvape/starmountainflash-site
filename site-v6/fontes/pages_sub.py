@@ -307,7 +307,7 @@ page('404.html', 'Página não encontrada · Starmountain Flash', 'Página não 
 # ---------- Reunião (link da bio: starmountainflash.pt/reuniao) ----------
 # Agenda de marcações do Google Calendar embutida. EMBED = link de "Incorporar no site"
 # (Google Calendar > agenda de marcações > Partilhar > Website embed), termina em ?gv=true.
-EMBED = BOOK
+EMBED = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2_Xm_mEK2zFKX8judtOJMeHY_t01XHNluws3LiaRvQ5w-b0hhfYpc_uOl7ubcct4MJroG47kk3?gv=true"
 body = ps('Reunião', 'Escolha o dia <span class="sub">e a hora.</span>', '30 minutos, online. Conversamos sobre a empresa e as tarefas que mais pesam à equipa, e sai a saber por onde faz sentido começar.', '', 'Agenda')
 body += f'''<section class="pcorpo reuniao"><div class="wrap">
   <div class="agenda rv d1"><iframe src="{EMBED}" title="Marcar reunião com a Starmountain Flash" loading="lazy"></iframe></div>
