@@ -24,6 +24,14 @@
 #   status = 301
 #   force = true
 
+# Link curto para a bio: abre logo a marcação de reuniões no Google Calendar.
+# 302 (temporário) para o destino poder mudar sem ficar guardado nos browsers.
+[[redirects]]
+  from = "/reuniao"
+  to = "https://calendar.app.google/vBDqjrrLaz3TtPJ86"
+  status = 302
+  force = true
+
 # O painel de gestão é uma aplicação de página única servida de public/admin.
 [[headers]]
   for = "/admin/*"
