@@ -80,6 +80,12 @@ ART_EXTRA = {'quanto-custa-automacao-ia-empresa': ('barras', 'm-b'), 'quanto-cus
 POR_SLUG = {r[4]: r for r in ART}
 # chamadas próprias de alguns artigos (posição -> eyebrow, título, texto, botão, destino)
 CTA_ART = {
+    ('como-implementar-ia-pme', False): {
+        'meio': ('Primeiro trimestre', 'Já sabes que tarefa ocupa mais horas à tua equipa?', 'Se não sabes o número, é por aí que começa o StarMap.', 'Conhecer o StarMap', 'starmap.html'),
+        'fim': ('StarMap', 'Antes de automatizar, vê para onde vai o tempo.', 'Uma semana de registo e um relatório com o que vale a pena automatizar primeiro, e porquê.', 'Conhecer o StarMap', 'starmap.html')},
+    ('como-implementar-ia-pme', True): {
+        'meio': ('First quarter', 'Do you know which task takes the most hours from your team?', 'If you don\'t know the number, that is where StarMap starts.', 'Discover StarMap', '/en/starmap'),
+        'fim': ('StarMap', 'Before you automate, see where the time goes.', 'One week of logging and a report on what is worth automating first, and why.', 'Discover StarMap', '/en/starmap')},
     ('automatizar-encomendas-pdf-ia', False): {
         'meio': ('Encomendas', 'Quantas encomendas copia a tua equipa à mão por semana?', 'Se não sabes o número, é por aí que começa o StarMap.', 'Conhecer o StarMap', 'starmap.html'),
         'fim': ('StarMap', 'Antes de automatizar as encomendas, vê para onde vai o tempo.', 'Uma semana de registo e um relatório com o que vale a pena automatizar primeiro, e porquê.', 'Conhecer o StarMap', 'starmap.html')},
